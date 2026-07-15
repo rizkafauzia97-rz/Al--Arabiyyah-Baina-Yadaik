@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al-‘Arabiyyah Baina Yadaik 1B | Rizka Fauzia, S.Pd</title>
+    
+    <!-- Google Fonts: Playfair Display (Luxury Headings) & Inter (Modern Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Config for Luxury Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: {
+                            black: '#0a0a0a',
+                            dark: '#121212',
+                            card: '#1a1a1a',
+                            gold: '#d4af37',
+                            goldLight: '#f3e5ab',
+                            goldDark: '#aa8c2c',
+                            text: '#e5e5e5',
+                            muted: '#a3a3a3'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa8c2c 100%)',
+                        'dark-gradient': 'radial-gradient(circle at top right, #1a1a1a 0%, #0a0a0a 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Luxury Effects */
+        body {
+            background-color: #0a0a0a;
+            color: #e5e5e5;
+        }
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa8c2c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.1);
+        }
+        .btn-luxury {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+            color: #0a0a0a;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-luxury:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+        .arabic-text {
+            font-family: 'Traditional Arabic', 'Arial', sans-serif;
+            direction: rtl;
+            line-height: 2;
+            font-size: 1.25rem;
+        }
+        /* Smooth reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-dark-gradient">
+
+    <!-- ========================================================= -->
+    <!-- PANDUAN PENGGANTIAN FILE (SCRIPT KONFIGURASI)             -->
+    <!-- ========================================================= -->
+    <!-- 
+      1. GANTI COVER BUKU: Pastikan file gambar bernama "cover-buku.png" 
+         berada di folder yang sama dengan file HTML ini.
+      2. GANTI FOTO PENULIS: Pastikan file gambar bernama "photo-penulis.jpg" 
+         berada di folder yang sama dengan file HTML ini.
+      3. GANTI LINK VIDEO: Cari komentar "<!-- GANTI LINK VIDEO DI SINI -->" 
+         di setiap kartu pertemuan, lalu ubah href="#" menjadi link YouTube/Video Anda.
+    -->
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-card border-b border-luxury-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <span class="font-serif text-2xl font-bold text-gold-gradient">ABY 1B</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#tentang" class="text-luxury-muted hover:text-luxury-gold transition-colors">Tentang Buku</a>
+                    <a href="#kurikulum" class="text-luxury-muted hover:text-luxury-gold transition-colors">Kurikulum</a>
+                    <a href="#analisis" class="text-luxury-muted hover:text-luxury-gold transition-colors">Analisis</a>
+                    <a href="#penulis" class="text-luxury-muted hover:text-luxury-gold transition-colors">Penulis</a>
+                </div>
+                <a href="mailto:rizkafauzia776@gmail.com" class="btn-luxury px-6 py-2 rounded-full text-sm">
+                    Hubungi Penulis
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-luxury-gold/5 blur-3xl rounded-full pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="reveal active">
+                    <div class="inline-block px-4 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-sm font-medium mb-6">
+                        Edisi Terbaru • Kurikulum Merdeka & KMA 183
+                    </div>
+                    <h1 class="font-serif text-5xl lg:text-7xl font-bold leading-tight mb-6">
+                        Al-‘Arabiyyah <br>
+                        <span class="text-gold-gradient">Baina Yadaik 1B</span>
+                    </h1>
+                    <p class="text-xl text-luxury-muted mb-8 leading-relaxed max-w-lg">
+                        Panduan pembelajaran bahasa Arab komunikatif yang dirancang khusus untuk siswa MTs, mengintegrasikan konteks lokal Limo Jurai Sungai Pua dengan standar internasional.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#kurikulum" class="btn-luxury px-8 py-4 rounded-full text-lg flex items-center gap-2">
+                            Jelajahi Materi
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                        </a>
+                        <a href="1.html" target="_blank" class="px-8 py-4 rounded-full border border-luxury-gold text-luxury-gold hover:bg-luxury-gold/10 transition-all text-lg">
+                            Mulai Pertemuan 1
+                        </a>
+                    </div>
+                    <div class="mt-8 flex items-center gap-4 text-sm text-luxury-muted">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-luxury-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            16 Pertemuan Terstruktur
+                        </span>
+                        <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+                        <span>MTsS Diniyah Limo Jurai</span>
+                    </div>
+                </div>
+                
+                <!-- Book Cover Image -->
+                <div class="relative reveal active delay-200 flex justify-center">
+                    <div class="relative w-72 lg:w-96 aspect-[3/4] rounded-lg shadow-2xl shadow-luxury-gold/20 transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                        <!-- GANTI GAMBAR DI SINI: Pastikan file bernama "cover-buku.png" ada di folder yang sama -->
+                        <img src="cover-buku.png" alt="Cover Buku Al-Arabiyyah Baina Yadaik 1B" class="w-full h-full object-cover rounded-lg border border-luxury-gold/30 bg-luxury-card" onerror="this.src='https://placehold.co/600x800/1a1a1a/d4af37?text=cover-buku.png\n(Ganti+File+Ini)'">
+                        <div class="absolute -bottom-6 -right-6 glass-card p-4 rounded-xl max-w-xs">
+                            <p class="text-luxury-gold font-serif italic text-sm">"Bahasa Arab adalah kunci memahami warisan peradaban Islam."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Description Section -->
+    <section id="tentang" class="py-20 bg-luxury-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl font-bold text-gold-gradient mb-4">Deskripsi & Kedalaman Materi</h2>
+                <p class="text-luxury-muted max-w-2xl mx-auto">Lebih dari sekadar buku teks, ini adalah panduan kontekstual yang menghubungkan bahasa Arab dengan realitas kehidupan siswa.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="glass-card p-8 rounded-2xl reveal">
+                    <h3 class="font-serif text-2xl text-luxury-gold mb-4">Filosofi & Pendekatan</h3>
+                    <p class="text-luxury-muted leading-relaxed mb-4">
+                        Buku ini disusun berdasarkan pendekatan <em>Contextual Teaching and Learning</em> (CTL) dan <em>Communicative Language Teaching</em> (CLT). Setiap unit dirancang tidak hanya untuk menghafal mufradat (kosakata), tetapi untuk membangun kompetensi komunikatif aktif. Materi disesuaikan dengan lingkungan Madrasah Tsanawiyah, khususnya mengintegrasikan nilai-nilai lokal Minangkabau (Limo Jurai, Sungai Pua) dengan standar kurikulum bahasa Arab internasional.
+                    </p>
+                    <p class="text-luxury-muted leading-relaxed">
+                        Contoh penerapan: Pada topik <span class="text-luxury-gold font-semibold">التسوق (Belanja)</span>, siswa tidak hanya belajar angka, tetapi melakukan simulasi transaksi jual-beli di pasar tradisional dengan menggunakan mata uang Rupiah, membuat pembelajaran relevan dan langsung aplikatif.
+                    </p>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl reveal">
+                    <h3 class="font-serif text-2xl text-luxury-gold mb-4">Studi Kasus & Contoh Penerapan</h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center text-luxury-gold font-bold">1</div>
+                            <div>
+                                <h4 class="font-semibold text-white">Kasus Perubahan Cuaca (الجو)</h4>
+                                <p class="text-sm text-luxury-muted">Siswa menganalisis perbedaan cuaca antara Sungai Pua yang sejuk dengan Makkah yang panas, menggunakan struktur kalimat <em>Al-Jumleh Al-Ismiyyah</em> untuk mendeskripsikan kondisi alam secara real-time.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center text-luxury-gold font-bold">2</div>
+                            <div>
+                                <h4 class="font-semibold text-white">Kasus Hobi & Minat (الهوايات)</h4>
+                                <p class="text-sm text-luxury-muted">Proyek wawancara antar-teman sekelas tentang hobi (seperti membaca, berkebun, atau olahraga tradisional), melatih penggunaan fi'il mudhari' dan kata tanya (أدوات الاستفهام) dalam dialog nyata.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum / 16 Pertemuan Section -->
+    <section id="kurikulum" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl font-bold text-gold-gradient mb-4">Struktur 16 Pertemuan</h2>
+                <p class="text-luxury-muted">Kurikulum terstruktur dengan integrasi multimedia dan evaluasi berkala.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="meeting-grid">
+                <!-- Meeting cards will be injected here by JavaScript for easy maintenance, 
+                     but structured to meet all specific requirements (1.html to 16.html, UTS, UAS, Video links) -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparative Analysis Table -->
+    <section id="analisis" class="py-20 bg-luxury-dark">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-serif text-4xl font-bold text-gold-gradient mb-4">Analisis Perbandingan</h2>
+                <p class="text-luxury-muted">Mengapa pendekatan dalam buku ini lebih efektif dibandingkan metode konvensional.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden reveal">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-luxury-gold/10 border-b border-luxury-gold/20">
+                                <th class="p-6 font-serif text-xl text-luxury-gold">Aspek Penilaian</th>
+                                <th class="p-6 font-semibold text-luxury-muted">Metode Konvensional</th>
+                                <th class="p-6 font-semibold text-luxury-gold">Buku Ini (Al-‘Arabiyyah Baina Yadaik 1B)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-luxury-gold/10">
+                            <tr class="hover:bg-luxury-gold/5 transition-colors">
+                                <td class="p-6 font-medium text-white">Pendekatan Pembelajaran</td>
+                                <td class="p-6 text-luxury-muted">Hafalan kosa kata dan tata bahasa (Nahwu/Shorof) secara terpisah tanpa konteks.</td>
+                                <td class="p-6 text-luxury-goldLight">Komunikatif terpadu (Integrated Communicative), berbasis situasi nyata sehari-hari.</td>
+                            </tr>
+                            <tr class="hover:bg-luxury-gold/5 transition-colors">
+                                <td class="p-6 font-medium text-white">Media & Sumber Belajar</td>
+                                <td class="p-6 text-luxury-muted">Teks hitam-putih statis, minim audio visual.</td>
+                                <td class="p-6 text-luxury-goldLight">Multimedia interaktif dengan tautan video praktik, audio native speaker, dan visual berwarna.</td>
+                            </tr>
+                            <tr class="hover:bg-luxury-gold/5 transition-colors">
+                                <td class="p-6 font-medium text-white">Kontekstualisasi Lokal</td>
+                                <td class="p-6 text-luxury-muted">Contoh kalimat umum (sering mengacu pada konteks Timur Tengah murni).</td>
+                                <td class="p-6 text-luxury-goldLight">Mengintegrasikan konteks lokal Limo Jurai, Sungai Pua (misal: hasil pertanian, budaya lokal) dengan kosa kata Arab.</td>
+                            </tr>
+                            <tr class="hover:bg-luxury-gold/5 transition-colors">
+                                <td class="p-6 font-medium text-white">Sistem Evaluasi</td>
+                                <td class="p-6 text-luxury-muted">Ujian tulis sumatif di akhir semester saja.</td>
+                                <td class="p-6 text-luxury-goldLight">Evaluasi formatif per pertemuan + UTS (Pertemuan 8) + UAS (Pertemuan 16) yang holistik.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Author Section -->
+    <section id="penulis" class="py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-8 lg:p-12 reveal">
+                <div class="flex flex-col md:flex-row items-center gap-10">
+                    <div class="relative flex-shrink-0">
+                        <div class="w-48 h-48 rounded-full overflow-hidden border-4 border-luxury-gold/30 shadow-xl shadow-luxury-gold/10">
+                            <!-- GANTI GAMBAR DI SINI: Pastikan file bernama "photo-penulis.jpg" ada di folder yang sama -->
+                            <img src="photo-penulis.jpg" alt="Rizka Fauzia, S.Pd" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/400x400/1a1a1a/d4af37?text=photo-penulis.jpg\n(Ganti+File+Ini)'">
+                        </div>
+                        <div class="absolute bottom-2 right-2 bg-luxury-gold text-luxury-black p-2 rounded-full">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        </div>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h2 class="font-serif text-3xl lg:text-4xl font-bold text-white mb-2">Rizka Fauzia, S.Pd</h2>
+                        <p class="text-luxury-gold font-medium mb-4">Guru Bahasa Arab • MTsS Diniyah Limo Jurai Sungai Pua</p>
+                        <p class="text-luxury-muted leading-relaxed mb-6">
+                            Berdedikasi dalam memodernisasi pembelajaran bahasa Arab di tingkat Madrasah Tsanawiyah. Dengan menggabungkan metodologi kitab klasik dan teknologi pendidikan modern, beliau berkomitmen mencetak generasi yang tidak hanya fasih berbahasa Arab, tetapi juga memahami konteks budaya dan aplikasinya di era kontemporer.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                            <a href="mailto:rizkafauzia776@gmail.com" class="flex items-center justify-center gap-2 text-luxury-gold hover:text-luxury-goldLight transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                rizkafauzia776@gmail.com
+                            </a>
+                            <span class="hidden sm:block text-luxury-gold/30">|</span>
+                            <span class="flex items-center justify-center gap-2 text-luxury-muted">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                Limo Jurai, Sungai Pua, Kab. Agam
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- References Section -->
+    <section class="py-20 bg-luxury-dark border-t border-luxury-gold/10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-serif text-3xl font-bold text-gold-gradient mb-8 text-center">Referensi Utama</h2>
+            <ul class="space-y-4">
+                <li class="glass-card p-6 rounded-xl flex gap-4 items-start reveal">
+                    <span class="text-luxury-gold font-serif text-xl font-bold">01</span>
+                    <div>
+                        <h4 class="font-semibold text-white">Al-Arabiyyah Baina Yadaik (العربية بين يديك)</h4>
+                        <p class="text-sm text-luxury-muted">Abdullah bin Abdul Kadir dkk. Level 1, International Islamic Publishing House (IIPH). Edisi Terbaru (Cetakan Revisi Kontemporer).</p>
+                    </div>
+                </li>
+                <li class="glass-card p-6 rounded-xl flex gap-4 items-start reveal">
+                    <span class="text-luxury-gold font-serif text-xl font-bold">02</span>
+                    <div>
+                        <h4 class="font-semibold text-white">Buku Ajar Bahasa Arab MTs Kelas VII</h4>
+                        <p class="text-sm text-luxury-muted">Kementerian Agama Republik Indonesia. Sesuai KMA No. 183 Tahun 2019 tentang Kurikulum PAI dan Bahasa Arab. Cetakan Terbaru.</p>
+                    </div>
+                </li>
+                <li class="glass-card p-6 rounded-xl flex gap-4 items-start reveal">
+                    <span class="text-luxury-gold font-serif text-xl font-bold">03</span>
+                    <div>
+                        <h4 class="font-semibold text-white">Durus al-Lughah al-Arabiyyah (دروس اللغة العربية)</h4>
+                        <p class="text-sm text-luxury-muted">V. Abdur Rahim. Madinah University Press. (Sebagai referensi penguatan tata bahasa/nahwu terstruktur).</p>
+                    </div>
+                </li>
+                <li class="glass-card p-6 rounded-xl flex gap-4 items-start reveal">
+                    <span class="text-luxury-gold font-serif text-xl font-bold">04</span>
+                    <div>
+                        <h4 class="font-semibold text-white">Al-Muyassar fi Ta'lim al-Lughah al-Arabiyyah</h4>
+                        <p class="text-sm text-luxury-muted">Fathi Ali Yunes. Dar al-Fikr, Beirut. (Referensi pendukung metodologi pengajaran bahasa Arab modern).</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-luxury-gold/10 bg-luxury-black text-center">
+        <p class="text-luxury-muted text-sm">
+            &copy; 2026 Rizka Fauzia, S.Pd. MTsS Diniyah Limo Jurai Sungai Pua. All rights reserved.
+        </p>
+    </footer>
+
+    <!-- JavaScript for Dynamic Content & Interactions -->
+    <script>
+        // =========================================================
+        // KONFIGURASI MUDAH: Daftar 16 Pertemuan
+        // =========================================================
+        // Anda dapat dengan mudah mengganti judul, link video, dan deskripsi di sini.
+        // Format: { pertemuan: nomor, judul: "Judul", arab: "Arab", deskripsi: "Deskripsi", video: "LINK_VIDEO" }
+        const meetings = [
+            { p: 1, title: "التسوق", titleId: "Belanja (As-Sawq)", desc: "Simulasi transaksi jual beli, mengenal angka, mata uang, dan dialog tawar-menawar di pasar.", video: "https://youtube.com/watch?v=CONTOH_LINK_1" },
+            { p: 2, title: "الجو", titleId: "Cuaca (Al-Jaww)", desc: "Mendeskripsikan kondisi cuaca, musim, dan dampaknya terhadap aktivitas harian dan pakaian.", video: "https://youtube.com/watch?v=CONTOH_LINK_2" },
+            { p: 3, title: "الناس والأماكن", titleId: "Orang dan Tempat", desc: "Mengenal profesi, deskripsi fisik manusia, serta nama-nama tempat umum di sekitar madrasah.", video: "https://youtube.com/watch?v=CONTOH_LINK_3" },
+            { p: 4, title: "الهوايات", titleId: "Hobi (Al-Hawayat)", desc: "Mengekspresikan kegemaran, menggunakan fi'il mudhari', dan melakukan wawancara sederhana antar teman.", video: "https://youtube.com/watch?v=CONTOH_LINK_4" },
+            { p: 5, title: "الصحة والعناية الطبية", titleId: "Kesehatan & Medis", desc: "Kosa kata anggota tubuh, keluhan penyakit, dan dialog berkunjung ke dokter atau klinik.", video: "https://youtube.com/watch?v=CONTOH_LINK_5" },
+            { p: 6, title: "وسائل المواصلات", titleId: "Alat Transportasi", desc: "Membahas jenis kendaraan, arah mata angin, dan cara meminta petunjuk jalan (Istifta' 'an at-thariq).", video: "https://youtube.com/watch?v=CONTOH_LINK_6" },
+            { p: 7, title: "الطعام والشراب", titleId: "Makanan & Minuman", desc: "Menyusun menu makanan khas Minang dalam bahasa Arab, etika makan, dan dialog di warung.", video: "https://youtube.com/watch?v=CONTOH_LINK_7" },
+            { p: 8, title: "Ujian Tengah Semester", titleId: "UTS (Evaluasi Komprehensif)", desc: "Penilaian tertulis dan lisan mencakup materi pertemuan 1 s.d. 7. Format: Pilihan ganda, isian, dan praktik dialog.", video: "https://youtube.com/watch?v=CONTOH_LINK_UTS" },
+            { p: 9, title: "في المطار", titleId: "Di Bandara", desc: "Prosedur check-in, imigrasi, dan kosa kata perjalanan udara (safar jawwi).", video: "https://youtube.com/watch?v=CONTOH_LINK_9" },
+            { p: 10, title: "في المطعم", titleId: "Di Restoran", desc: "Cara memesan makanan, membaca menu, dan mengeluhkan pelayanan dengan sopan (Adab al-hadits).", video: "https://youtube.com/watch?v=CONTOH_LINK_10" },
+            { p: 11, title: "البيت والغرف", titleId: "Rumah & Kamar", desc: "Menamai perabotan rumah tangga, preposisi tempat (Zharaf al-Makan), dan mendeskripsikan rumah idaman.", video: "https://youtube.com/watch?v=CONTOH_LINK_11" },
+            { p: 12, title: "المدرسة والفصل", titleId: "Sekolah & Kelas", desc: "Aturan kelas, alat tulis, jadwal pelajaran, dan interaksi antara guru dan murid di dalam kelas.", video: "https://youtube.com/watch?v=CONTOH_LINK_12" },
+            { p: 13, title: "العطلة والسفر", titleId: "Liburan & Perjalanan", desc: "Merencanakan itinerary perjalanan, menggunakan fi'il madhi untuk menceritakan pengalaman liburan.", video: "https://youtube.com/watch?v=CONTOH_LINK_13" },
+            { p: 14, title: "الأعياد والمناسبات", titleId: "Hari Raya & Acara", desc: "Ucapan selamat (At-Tahani), tradisi Idul Fitri/Adha, dan kosa kata kekerabatan (Silah ar-Rahim).", video: "https://youtube.com/watch?v=CONTOH_LINK_14" },
+            { p: 15, title: "المراجعة العامة", titleId: "Tinjauan Umum", desc: "Pembahasan soal-soal latihan terpadu, permainan bahasa (Al-'Ab al-Lughawiyah), dan persiapan UAS.", video: "https://youtube.com/watch?v=CONTOH_LINK_15" },
+            { p: 16, title: "Ujian Akhir Semester", titleId: "UAS (Evaluasi Akhir)", desc: "Penilaian sumatif akhir mencakup seluruh kompetensi dasar semester ganjil/genap sesuai kisi-kisi resmi.", video: "https://youtube.com/watch?v=CONTOH_LINK_UAS" }
+        ];
+
+        // Render Meetings Grid
+        const grid = document.getElementById('meeting-grid');
+        meetings.forEach(m => {
+            const isExam = m.p === 8 || m.p === 16;
+            const card = document.createElement('div');
+            card.className = `glass-card rounded-2xl p-6 flex flex-col h-full reveal ${isExam ? 'border-luxury-gold/40 bg-luxury-gold/5' : ''}`;
+            
+            card.innerHTML = `
+                <div class="flex justify-between items-start mb-4">
+                    <span class="text-xs font-bold tracking-widest text-luxury-gold uppercase">Pertemuan ${m.p}</span>
+                    ${isExam ? '<span class="px-2 py-1 bg-luxury-gold text-luxury-black text-xs font-bold rounded">EVALUASI</span>' : ''}
+                </div>
+                <h3 class="font-serif text-2xl text-white mb-1">${m.titleId}</h3>
+                <p class="arabic-text text-luxury-goldLight mb-4 text-right">${m.title}</p>
+                <p class="text-sm text-luxury-muted mb-6 flex-grow">${m.desc}</p>
+                
+                <div class="space-y-3 mt-auto">
+                    <!-- GANTI LINK VIDEO DI SINI: Ubah href="#" di bawah ini dengan link video YouTube/Drive Anda -->
+                    <a href="${m.video}" target="_blank" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg border border-luxury-gold/30 text-luxury-gold hover:bg-luxury-gold hover:text-luxury-black transition-all text-sm font-medium group">
+                        <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h6a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zM14.553 7.106A1 1 0 0014 8v4a1 1 0 00.553.894l2 1A1 1 0 0018 13V7a1 1 0 00-1.447-.894l-2 1z"></path></svg>
+                        Tonton Video Materi
+                    </a>
+                    
+                    <a href="${m.p}.html" target="_blank" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-lg btn-luxury text-sm font-bold">
+                        Buka Modul Pertemuan ${m.p}
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

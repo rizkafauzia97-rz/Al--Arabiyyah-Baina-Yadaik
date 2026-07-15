@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 2 - الجو (Cuaca) | Al-‘Arabiyyah Baina Yadaik 1B</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Config for Luxury Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: {
+                            black: '#0a0a0a',
+                            dark: '#121212',
+                            card: '#1a1a1a',
+                            gold: '#d4af37',
+                            goldLight: '#f3e5ab',
+                            goldDark: '#aa8c2c',
+                            text: '#e5e5e5',
+                            muted: '#a3a3a3'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa8c2c 100%)',
+                        'dark-gradient': 'radial-gradient(circle at top right, #1a1a1a 0%, #0a0a0a 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #0a0a0a; color: #e5e5e5; }
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa8c2c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        .btn-luxury {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+            color: #0a0a0a;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-luxury:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        .btn-outline {
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: #d4af37;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            line-height: 2.2;
+            font-size: 1.5rem;
+            color: #f3e5ab;
+        }
+        .arabic-inline {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            font-size: 1.25rem;
+            color: #f3e5ab;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-dark-gradient min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-card border-b border-luxury-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <a href="index.html" class="font-serif text-xl font-bold text-gold-gradient hover:opacity-80 transition-opacity">
+                        ← Kembali ke Beranda
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm">
+                    <a href="index.html#tentang" class="text-luxury-muted hover:text-luxury-gold transition-colors">Tentang Buku</a>
+                    <a href="index.html#kurikulum" class="text-luxury-muted hover:text-luxury-gold transition-colors">Daftar Pertemuan</a>
+                    <a href="index.html#penulis" class="text-luxury-muted hover:text-luxury-gold transition-colors">Penulis</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
+        
+        <!-- Header Pertemuan -->
+        <div class="text-center mb-12">
+            <span class="inline-block px-4 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-sm font-medium mb-4">
+                PERTEMUAN 2
+            </span>
+            <h1 class="font-serif text-4xl md:text-5xl font-bold text-white mb-4">
+                <span class="arabic-inline">الجو</span> <br>
+                <span class="text-gold-gradient">Cuaca, Musim, dan Aktivitas Harian</span>
+            </h1>
+            <p class="text-lg text-luxury-muted max-w-3xl mx-auto leading-relaxed">
+                Menguasai kosakata cuaca dan musim, mendeskripsikan kondisi alam, serta menghubungkan fenomena cuaca dengan aktivitas harian. Mengintegrasikan konteks lokal Limo Jurai yang sejuk dengan standar bahasa Arab internasional.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 mt-6 text-xs">
+                <span class="px-3 py-1 bg-luxury-gold/10 text-luxury-gold rounded-full">🎯 4 Maharah</span>
+                <span class="px-3 py-1 bg-luxury-gold/10 text-luxury-gold rounded-full">📚 30+ Mufradat</span>
+                <span class="px-3 py-1 bg-luxury-gold/10 text-luxury-gold rounded-full">🗣️ 2 Dialog</span>
+                <span class="px-3 py-1 bg-luxury-gold/10 text-luxury-gold rounded-full">🌦️ 4 Musim</span>
+            </div>
+        </div>
+
+        <!-- Content Sections -->
+        <div class="space-y-8">
+            
+            <!-- Section A -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-2xl text-luxury-gold mb-4">A. Pengantar Tema الجو (Cuaca)</h2>
+                <p class="text-luxury-muted leading-relaxed mb-4">
+                    <span class="arabic-inline">الجو</span> (Al-Jaww) atau cuaca merupakan salah satu topik fundamental dalam pembelajaran bahasa Arab. Cuaca tidak hanya memengaruhi aktivitas harian, tetapi juga menjadi bagian dari tanda-tanda kebesaran Allah SWT yang sering disebutkan dalam Al-Qur'an.
+                </p>
+                <p class="text-luxury-muted leading-relaxed mb-4">
+                    Dalam Al-Qur'an, Allah SWT berfirman dalam <strong class="text-white">QS. Ar-Rum [30]: 48</strong>:
+                </p>
+                <div class="bg-luxury-black/50 p-5 rounded-xl border-l-4 border-luxury-gold mb-4">
+                    <p class="arabic-text text-center mb-3">اللَّهُ الَّذِي يُرْسِلُ الرِّيَاحَ فَتُثِيرُ سَحَابًا فَيَبْسُطُهُ فِي السَّمَاءِ كَيْفَ يَشَاءُ وَيَجْعَلُهُ كِسَفًا فَتَرَى الْوَدْقَ يَخْرُجُ مِنْ خِلَالِهِ</p>
+                    <p class="text-sm text-luxury-muted italic text-center">"Allah adalah yang mengirim angin, lalu angin itu menggerakkan awan dan Allah membentangkannya di langit menurut kehendak-Nya, dan menjadikannya bergumpal-gumpal; lalu kamu lihat hujan keluar dari celah-celahnya..."</p>
+                </div>
+                <p class="text-luxury-muted leading-relaxed">
+                    Ayat ini mengajarkan siswa bahwa mempelajari cuaca bukan sekadar ilmu linguistik, tetapi juga sarana mentadabburi ciptaan Allah. Rasulullah ﷺ sendiri mengajarkan doa ketika turun hujan dan angin kencang sebagai bentuk keimanan.
+                </p>
+            </section>
+
+            <!-- Section B: Mufradat -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-2xl text-luxury-gold mb-4">B. Mufradat (Kosakata) Penting</h2>
+                <p class="text-luxury-muted mb-6">Berikut adalah kosakata inti yang harus dikuasai siswa pada pertemuan ini:</p>
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-luxury-black/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-luxury-gold mb-3">☀️ Fenomena Cuaca</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex justify-between"><span class="text-luxury-muted">Matahari</span><span class="arabic-inline">الشَّمْسُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Awan</span><span class="arabic-inline">الْغُيُومُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Hujan</span><span class="arabic-inline">الْمَطَرُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Angin</span><span class="arabic-inline">الرِّيَاحُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Salju</span><span class="arabic-inline">الثَّلْجُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Petir</span><span class="arabic-inline">الرَّعْدُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Pelangi</span><span class="arabic-inline">قَوْسُ الْقُزَحِ</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-luxury-black/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-luxury-gold mb-3">🌡️ Kondisi Cuaca</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex justify-between"><span class="text-luxury-muted">Panas</span><span class="arabic-inline">حَارٌّ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Dingin</span><span class="arabic-inline">بَارِدٌ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Sejuk</span><span class="arabic-inline">مُعْتَدِلٌ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Berawan</span><span class="arabic-inline">غَائِمٌ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Cerah</span><span class="arabic-inline">صَافٍ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Berangin</span><span class="arabic-inline">عَاصِفٌ</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-luxury-black/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-luxury-gold mb-3">🍂 Musim (الفُصُول)</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex justify-between"><span class="text-luxury-muted">Musim Semi</span><span class="arabic-inline">فَصْلُ الرَّبِيعِ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Musim Panas</span><span class="arabic-inline">فَصْلُ الصَّيْفِ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Musim Gugur</span><span class="arabic-inline">فَصْلُ الْخَرِيفِ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Musim Dingin</span><span class="arabic-inline">فَصْلُ الشِّتَاءِ</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-luxury-black/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-luxury-gold mb-3">👕 Pakaian & Aktivitas</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex justify-between"><span class="text-luxury-muted">Payung</span><span class="arabic-inline">المِظَلَّةُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Jaket</span><span class="arabic-inline">المِعْطَفُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Topi</span><span class="arabic-inline">القُبَّعَةُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Kacamata hitam</span><span class="arabic-inline">النَّظَّارَةُ الشَّمْسِيَّةُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Berenang</span><span class="arabic-inline">السِّبَاحَةُ</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section C: Hiwar -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-2xl text-luxury-gold mb-4">C. Hiwar (Dialog) tentang Cuaca</h2>
+                <p class="text-luxury-muted mb-6">Perhatikan dialog berikut antara dua siswa yang membicarakan cuaca di Sungai Pua:</p>
+                
+                <div class="bg-luxury-black/50 p-6 rounded-xl border border-luxury-gold/20">
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <span class="text-luxury-gold font-bold text-sm w-20">أحمد:</span>
+                            <p class="arabic-text flex-1">السَّلَامُ عَلَيْكُمْ، يَا فَاطِمَةُ! كَيْفَ الْجَوُّ الْيَوْمَ؟</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="text-luxury-gold font-bold text-sm w-20">فاطمة:</span>
+                            <p class="arabic-text flex-1">وَعَلَيْكُمُ السَّلَامُ، الْجَوُّ بَارِدٌ وَمُعْتَدِلٌ الْيَوْمَ.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="text-luxury-gold font-bold text-sm w-20">أحمد:</span>
+                            <p class="arabic-text flex-1">نَعَمْ، السَّمَاءُ غَائِمَةٌ، وَأَظُنُّ أَنَّهُ سَيَمْطُرُ مَسَاءً.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="text-luxury-gold font-bold text-sm w-20">فاطمة:</span>
+                            <p class="arabic-text flex-1">إِذَنْ، يَجِبُ أَنْ نَأْخُذَ الْمِظَلَّةَ مَعَنَا.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="text-luxury-gold font-bold text-sm w-20">أحمد:</span>
+                            <p class="arabic-text flex-1">فِكْرَةٌ جَيِّدَةٌ! الْجَوُّ فِي سُومْبُوَا بَارِدٌ جِدًّا.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-5 bg-luxury-gold/5 border border-luxury-gold/20 rounded-xl">
+                    <h4 class="font-semibold text-luxury-gold mb-3">📖 Terjemah Dialog:</h4>
+                    <ul class="space-y-2 text-sm text-luxury-muted">
+                        <li><strong class="text-white">Ahmad:</strong> "Assalamu'alaikum, Fathimah! Bagaimana cuaca hari ini?"</li>
+                        <li><strong class="text-white">Fathimah:</strong> "Wa'alaikumussalam, cuaca hari ini dingin dan sejuk."</li>
+                        <li><strong class="text-white">Ahmad:</strong> "Ya, langit berawan, dan saya rasa akan hujan sore nanti."</li>
+                        <li><strong class="text-white">Fathimah:</strong> "Kalau begitu, kita harus membawa payung."</li>
+                        <li><strong class="text-white">Ahmad:</strong> "Ide yang bagus! Cuaca di Sungai Pua memang sangat dingin."</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section D: Qawaid -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-2xl text-luxury-gold mb-4">D. Qawaid (Tata Bahasa): كان وأخواتها</h2>
+                <p class="text-luxury-muted leading-relaxed mb-4">
+                    Untuk mendeskripsikan kondisi cuaca di masa lalu, kita menggunakan <span class="arabic-inline">كان وأخواتها</span> (Kana wa akhawatuha) — yaitu kata kerja yang masuk ke dalam kalimat isim (jumleh ismiyyah) dan mengubah hukumnya.
+                </p>
+                
+                <div class="bg-luxury-black/50 p-5 rounded-xl border-l-4 border-luxury-gold mb-4">
+                    <h4 class="font-semibold text-white mb-3">💡 Kaidah كان وأخواتها:</h4>
+                    <ul class="space-y-2 text-sm text-luxury-muted">
+                        <li>• <strong class="text-luxury-gold">كان</strong> (dulu/telah) — mengangkat mubtada' (isim kana) dan menashabkan khobar (khobar kana).</li>
+                        <li>• <strong class="text-luxury-gold">أصبح</strong> (menjadi di pagi hari), <strong class="text-luxury-gold">أمسى</strong> (menjadi di sore hari), <strong class="text-luxury-gold">صار</strong> (menjadi).</li>
+                        <li>• <strong class="text-luxury-gold">ليس</strong> (bukan/tidak), <strong class="text-luxury-gold">ما زال</strong> (masih).</li>
+                    </ul>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-luxury-black/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-luxury-gold mb-3">📝 Contoh Penggunaan</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li>• <span class="arabic-inline">كانَ الْجَوُّ حَارًّا أَمْسِ</span><br><span class="text-luxury-muted text-xs">"Cuaca kemarin panas."</span></li>
+                            <li>• <span class="arabic-inline">أَصْبَحَ الطَّقْسُ بَارِدًا</span><br><span class="text-luxury-muted text-xs">"Cuaca menjadi dingin di pagi hari."</span></li>
+                            <li>• <span class="arabic-inline">لَيْسَ الْجَوُّ صَافِيًا الْيَوْمَ</span><br><span class="text-luxury-muted text-xs">"Cuaca hari ini tidak cerah."</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-luxury-black/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-luxury-gold mb-3">🌍 Konteks Lokal</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li>• <span class="arabic-inline">كانَ الْجَوُّ فِي لِيمُو جُرَايْ بَارِدًا</span><br><span class="text-luxury-muted text-xs">"Cuaca di Limo Jurai dulu dingin."</span></li>
+                            <li>• <span class="arabic-inline">أَمْسَى السَّمَاءُ غَائِمًا فِي سُومْبُوَا</span><br><span class="text-luxury-muted text-xs">"Langit menjadi berawan di Sungai Pua sore hari."</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section E: Analisis Perbandingan -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-2xl text-luxury-gold mb-4">E. Analisis Perbandingan: Cuaca di Timur Tengah vs Limo Jurai</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b border-luxury-gold/30">
+                                <th class="p-3 text-luxury-gold font-semibold">Aspek</th>
+                                <th class="p-3 text-white font-semibold">Timur Tengah <span class="arabic-inline text-sm">الشرق الأوسط</span></th>
+                                <th class="p-3 text-white font-semibold">Limo Jurai, Sungai Pua <span class="arabic-inline text-sm">ليمو جراي</span></th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-luxury-muted divide-y divide-luxury-gold/10">
+                            <tr>
+                                <td class="p-3 font-medium text-white">Suhu rata-rata</td>
+                                <td class="p-3">Panas (35-45°C) <span class="arabic-inline text-sm">حار جدا</span></td>
+                                <td class="p-3">Sejuk (18-26°C) <span class="arabic-inline text-sm">معتدل</span></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium text-white">Curah hujan</td>
+                                <td class="p-3">Rendah, jarang hujan</td>
+                                <td class="p-3">Tinggi, sering hujan (hujan tropis)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium text-white">Musim</td>
+                                <td class="p-3">2 musim (panas & dingin)</td>
+                                <td class="p-3">2 musim (hujan & kemarau)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium text-white">Pakaian khas</td>
+                                <td class="p-3">Jubah tipis, sorban</td>
+                                <td class="p-3">Baju hangat, jaket</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium text-white">Kondisi geografis</td>
+                                <td class="p-3">Gurun, dataran rendah</td>
+                                <td class="p-3">Dataran tinggi, perbukitan</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium text-white">Aktivitas harian</td>
+                                <td class="p-3">Aktif malam hari</td>
+                                <td class="p-3">Aktif pagi & sore hari</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section F: Kontekstualisasi Lokal -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-2xl text-luxury-gold mb-4">F. Kontekstualisasi Lokal: Cuaca di Limo Jurai</h2>
+                <p class="text-luxury-muted leading-relaxed mb-4">
+                    Sungai Pua, khususnya Limo Jurai, terletak di dataran tinggi Kabupaten Agam, Sumatera Barat. Kondisi geografis ini memberikan karakteristik cuaca yang khas:
+                </p>
+                <ul class="space-y-3 text-luxury-muted text-sm">
+                    <li class="flex gap-3"><span class="text-luxury-gold font-bold">🌫️</span> <div><strong class="text-white">Kabut Pagi:</strong> Siswa belajar mendeskripsikan fenomena kabut pagi (<span class="arabic-inline text-base">الضَّبَابُ</span>) yang sering menyelimuti Limo Jurai.</div></li>
+                    <li class="flex gap-3"><span class="text-luxury-gold font-bold">🌧️</span> <div><strong class="text-white">Hujan Tropis:</strong> Curah hujan tinggi menjadi bahan diskusi tentang doa ketika hujan (<span class="arabic-inline text-base">اللَّهُمَّ صَيِّبًا نَافِعًا</span>).</div></li>
+                    <li class="flex gap-3"><span class="text-luxury-gold font-bold">🌿</span> <div><strong class="text-white">Pertanian:</strong> Cuaca memengaruhi aktivitas pertanian (<span class="arabic-inline text-base">الزِّرَاعَةُ</span>) di Sungai Pua — menanam padi, kopi, dan kakao.</div></li>
+                    <li class="flex gap-3"><span class="text-luxury-gold font-bold">🏔️</span> <div><strong class="text-white">Dataran Tinggi:</strong> Perbandingan dengan Makkah/Madinah yang panas, memperkaya khazanah kosa kata siswa.</div></li>
+                </ul>
+            </section>
+
+            <!-- Section G: Poin Penting Ujian -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-2xl text-luxury-gold mb-4">G. Poin Penting untuk Uji Formatif</h2>
+                <div class="p-5 bg-luxury-gold/10 border border-luxury-gold/30 rounded-xl">
+                    <ul class="list-disc list-inside space-y-2 text-sm text-luxury-muted">
+                        <li>Hafal minimal <strong class="text-white">25 mufradat</strong> terkait cuaca, musim, dan pakaian.</li>
+                        <li>Mampu mendeskripsikan <strong class="text-white">kondisi cuaca</strong> dalam kalimat sederhana.</li>
+                        <li>Pahami penggunaan <strong class="text-white">كان وأخواتها</strong> untuk menjelaskan kondisi masa lalu.</li>
+                        <li>Mampu melakukan <strong class="text-white">hiwar</strong> tentang cuaca dan aktivitas harian.</li>
+                        <li>Pahami perbedaan cuaca di <strong class="text-white">Timur Tengah</strong> dan <strong class="text-white">Limo Jurai</strong>.</li>
+                        <li>Hafal <strong class="text-white">4 musim</strong> dalam bahasa Arab beserta karakteristiknya.</li>
+                        <li>Siapkan <strong class="text-white">doa ketika hujan</strong> dan ayat Al-Qur'an terkait cuaca.</li>
+                    </ul>
+                </div>
+
+                <div class="mt-6 p-5 bg-luxury-black/50 border border-luxury-gold/20 rounded-xl">
+                    <h3 class="font-serif text-lg text-luxury-gold mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        Referensi Pembelajaran
+                    </h3>
+                    <ul class="space-y-2 text-sm text-luxury-muted">
+                        <li>• <strong class="text-white">Al-‘Arabiyyah Baina Yadaik</strong> – Level 1, Jilid 1 (Abdullah bin Abdul Kadir dkk., IIPH)</li>
+                        <li>• <strong class="text-white">Buku Ajar Bahasa Arab MTs Kelas VII</strong> – Kemenag RI (KMA 183 Tahun 2019)</li>
+                        <li>• <strong class="text-white">Durus al-Lughah al-Arabiyyah</strong> – V. Abdur Rahim (Madinah University Press)</li>
+                        <li>• <strong class="text-white">Al-Muyassar fi Ta'lim al-Lughah al-Arabiyyah</strong> – Fathi Ali Yunes (Dar al-Fikr)</li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-12 pt-8 border-t border-luxury-gold/20">
+            <a href="index.html" class="btn-outline px-6 py-3 rounded-full text-sm font-medium flex items-center gap-2 w-full sm:w-auto justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                Kembali ke Beranda
+            </a>
+            
+            <div class="flex gap-4 w-full sm:w-auto">
+                <a href="1.html" class="btn-outline px-6 py-3 rounded-full text-sm font-medium flex items-center gap-2 flex-1 sm:flex-none justify-center">
+                    ← Pertemuan Sebelumnya
+                </a>
+                <a href="uji-formatif-2.html" class="btn-outline px-6 py-3 rounded-full text-sm font-medium flex items-center gap-2 flex-1 sm:flex-none justify-center hover:bg-luxury-gold hover:text-luxury-black transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    Uji Formatif Pertemuan 2
+                </a>
+                <a href="3.html" class="btn-luxury px-6 py-3 rounded-full text-sm font-medium flex items-center gap-2 flex-1 sm:flex-none justify-center">
+                    Pertemuan Selanjutnya →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-luxury-gold/10 bg-luxury-black py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 text-sm">
+                <div>
+                    <h4 class="font-serif text-lg text-luxury-gold mb-2">Al-‘Arabiyyah Baina Yadaik 1B</h4>
+                    <p class="text-luxury-muted">Buku ajar bahasa Arab komunikatif untuk siswa MTs. Teori, praktik, dan aplikasi kontekstual.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-3">Navigasi</h4>
+                    <ul class="space-y-2 text-luxury-muted">
+                        <li><a href="index.html" class="hover:text-luxury-gold transition-colors">Beranda</a></li>
+                        <li><a href="index.html#tentang" class="hover:text-luxury-gold transition-colors">Tentang Buku</a></li>
+                        <li><a href="index.html#kurikulum" class="hover:text-luxury-gold transition-colors">Daftar Pertemuan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-3">Kontak Penulis</h4>
+                    <ul class="space-y-2 text-luxury-muted">
+                        <li><a href="mailto:rizkafauzia776@gmail.com" class="hover:text-luxury-gold transition-colors">rizkafauzia776@gmail.com</a></li>
+                        <li>MTsS Diniyah Limo Jurai</li>
+                        <li>Sungai Pua, Kab. Agam</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-luxury-gold/10 text-center text-luxury-muted text-xs">
+                &copy; 2026 Rizka Fauzia, S.Pd. Hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

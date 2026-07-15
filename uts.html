@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Tengah Semester (UTS) | Al-‘Arabiyyah Baina Yadaik 1B</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- html2pdf.js for PDF download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <!-- Custom Config for Luxury Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: {
+                            black: '#0a0a0a',
+                            dark: '#121212',
+                            card: '#1a1a1a',
+                            gold: '#d4af37',
+                            goldLight: '#f3e5ab',
+                            goldDark: '#aa8c2c',
+                            text: '#e5e5e5',
+                            muted: '#a3a3a3'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa8c2c 100%)',
+                        'dark-gradient': 'radial-gradient(circle at top right, #1a1a1a 0%, #0a0a0a 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #0a0a0a; color: #e5e5e5; }
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa8c2c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover { border-color: rgba(212, 175, 55, 0.3); }
+        .btn-luxury {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+            color: #0a0a0a;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-luxury:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        .btn-outline {
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: #d4af37;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover { background: rgba(212, 175, 55, 0.1); }
+        .radio-luxury:checked + div,
+        .checkbox-luxury:checked + div {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.1);
+        }
+        .radio-luxury:checked + div .radio-dot,
+        .checkbox-luxury:checked + div .radio-dot {
+            background: #d4af37;
+            border-color: #d4af37;
+        }
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            line-height: 2;
+            font-size: 1.35rem;
+            color: #f3e5ab;
+        }
+        .arabic-inline {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            font-size: 1.15rem;
+            color: #f3e5ab;
+        }
+        .narrative-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(26, 26, 26, 0.6) 100%);
+            border-left: 4px solid #d4af37;
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+            color: #e5e5e5;
+            line-height: 1.7;
+        }
+        .hots-badge {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+            color: #0a0a0a;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+            letter-spacing: 0.05em;
+        }
+        .match-select {
+            background: #0a0a0a;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #e5e5e5;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            width: 100%;
+        }
+        .match-select:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 9999px;
+            color: #d4af37;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-dark-gradient min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-card border-b border-luxury-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <a href="index.html" class="font-serif text-xl font-bold text-gold-gradient hover:opacity-80 transition-opacity">
+                        ← Kembali ke Beranda
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm">
+                    <a href="index.html#kurikulum" class="text-luxury-muted hover:text-luxury-gold transition-colors">Daftar Pertemuan</a>
+                    <a href="1.html" class="text-luxury-muted hover:text-luxury-gold transition-colors">Pertemuan 1</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="examContent" class="flex-grow pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
+        
+        <!-- Header UTS -->
+        <div class="text-center mb-10">
+            <div class="inline-block px-5 py-1.5 rounded-full border-2 border-luxury-gold bg-luxury-gold/10 text-luxury-gold text-sm font-bold mb-4 tracking-widest">
+                🏆 UJIAN TENGAH SEMESTER (UTS)
+            </div>
+            <h1 class="font-serif text-3xl md:text-5xl font-bold text-white mb-4">
+                <span class="arabic-inline">التسوق</span> & <span class="arabic-inline">الجو</span>
+            </h1>
+            <p class="text-lg text-gold-gradient font-medium mb-2">Belanja & Cuaca dalam Kehidupan Sehari-hari</p>
+            <p class="text-sm text-luxury-muted max-w-2xl mx-auto">
+                Ujian Tengah Semester untuk materi Pertemuan 1 (التسوق) dan Pertemuan 2 (الجو) — Al-‘Arabiyyah Baina Yadaik 1B
+            </p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mt-8 max-w-3xl mx-auto">
+                <div class="bg-luxury-black/50 p-3 rounded-lg border border-luxury-gold/20 text-center">
+                    <p class="text-xs text-luxury-muted">Bagian I</p>
+                    <p class="text-sm font-bold text-luxury-gold">PG HOTS</p>
+                    <p class="text-xs text-luxury-muted">10 × 10</p>
+                </div>
+                <div class="bg-luxury-black/50 p-3 rounded-lg border border-luxury-gold/20 text-center">
+                    <p class="text-xs text-luxury-muted">Bagian II</p>
+                    <p class="text-sm font-bold text-luxury-gold">PG Kompleks</p>
+                    <p class="text-xs text-luxury-muted">10 × 10</p>
+                </div>
+                <div class="bg-luxury-black/50 p-3 rounded-lg border border-luxury-gold/20 text-center">
+                    <p class="text-xs text-luxury-muted">Bagian III</p>
+                    <p class="text-sm font-bold text-luxury-gold">Benar/Salah</p>
+                    <p class="text-xs text-luxury-muted">5 × 10</p>
+                </div>
+                <div class="bg-luxury-black/50 p-3 rounded-lg border border-luxury-gold/20 text-center">
+                    <p class="text-xs text-luxury-muted">Bagian IV</p>
+                    <p class="text-sm font-bold text-luxury-gold">Menjodohkan</p>
+                    <p class="text-xs text-luxury-muted">5 × 10</p>
+                </div>
+                <div class="bg-luxury-black/50 p-3 rounded-lg border border-luxury-gold/20 text-center">
+                    <p class="text-xs text-luxury-muted">Bagian V</p>
+                    <p class="text-sm font-bold text-luxury-gold">Essay</p>
+                    <p class="text-xs text-luxury-muted">5 × 20</p>
+                </div>
+            </div>
+            <p class="mt-6 text-luxury-gold font-bold text-lg">🏆 Total Skor Maksimal: 500 Poin</p>
+        </div>
+
+        <form id="examForm" class="space-y-8">
+            <!-- Data Siswa -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-xl text-luxury-gold mb-6 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    Data Siswa
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-luxury-gold mb-2">Nama Lengkap <span class="text-red-500">*</span></label>
+                        <input type="text" id="nama" required class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors" placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-luxury-gold mb-2">NIS <span class="text-red-500">*</span></label>
+                        <input type="text" id="nis" required class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors" placeholder="Masukkan Nomor Induk Siswa">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-luxury-gold mb-2">Kelas <span class="text-red-500">*</span></label>
+                        <select id="kelas" required class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors">
+                            <option value="">Pilih Kelas</option>
+                            <option value="VII-A">VII-A</option>
+                            <option value="VII-B">VII-B</option>
+                            <option value="VII-C">VII-C</option>
+                            <option value="VIII-A">VIII-A</option>
+                            <option value="VIII-B">VIII-B</option>
+                            <option value="IX-A">IX-A</option>
+                            <option value="IX-B">IX-B</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-luxury-gold mb-2">📅 Tanggal Ujian</label>
+                        <input type="date" id="tanggal" class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors">
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================= -->
+            <!-- BAGIAN I: PILIHAN GANDA HOTS (10 SOAL) -->
+            <!-- ============================================= -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <div class="section-badge">📋 BAGIAN I</div>
+                <h2 class="font-serif text-2xl text-luxury-gold mb-2">Pilihan Ganda HOTS (Higher Order Thinking Skills)</h2>
+                <p class="text-sm text-luxury-muted mb-6">⚠️ Pilih SATU jawaban yang paling tepat. Setiap soal bernilai <strong class="text-luxury-gold">10 poin</strong>. Soal dirancang untuk menguji kemampuan analisis, evaluasi, dan kreasi.</p>
+                
+                <div class="space-y-8">
+                    
+                    <!-- Soal HOTS 1 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <div class="flex justify-between items-start mb-3">
+                            <p class="font-semibold text-white">Soal 1</p>
+                            <span class="hots-badge">HOTS - ANALISIS (C4)</span>
+                        </div>
+                        <div class="narrative-box">
+                            <p class="mb-2">Seorang siswa MTsS Diniyah bernama Ahmad pergi ke pasar tradisional di Limo Jurai untuk membeli <span class="arabic-inline">الأَرُزُّ</span> (beras) sebanyak 5 kg. Penjual menawarkan harga <span class="arabic-inline">خَمْسَةَ عَشَرَ أَلْفَ رُوبِيَّةٍ</span> per kg. Ahmad kemudian berkata: <span class="arabic-inline">هٰذَا غَالٍ جِدًّا، هَلْ لَكَ أَنْ تُنْقِصَ السِّعْرَ؟</span></p>
+                            <p>Pernyataan di atas mencerminkan fenomena budaya yang unik dalam aktivitas belanja di Indonesia. Berdasarkan narasi tersebut, analisis yang paling tepat tentang perbedaan budaya belanja di pasar tradisional Indonesia dengan pasar modern di Timur Tengah adalah...</p>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots1" value="a" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) Pasar tradisional dan modern sama-sama menerapkan sistem tawar-menawar sebagai budaya utama</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots1" value="b" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) Pasar tradisional Indonesia mengenal <span class="arabic-inline">المُساومة</span> (tawar-menawar) sebagai interaksi sosial, sementara pasar modern Timur Tengah umumnya menerapkan harga tetap (<span class="arabic-inline">سِعْرٌ ثَابِتٌ</span>)</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots1" value="c" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) Ahmad seharusnya tidak melakukan tawar-menawar karena bertentangan dengan etika belanja dalam Islam</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots1" value="d" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) Tawar-menawar hanya dilakukan di negara-negara Timur Tengah, bukan di Indonesia</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal HOTS 2 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <div class="flex justify-between items-start mb-3">
+                            <p class="font-semibold text-white">Soal 2</p>
+                            <span class="hots-badge">HOTS - EVALUASI (C5)</span>
+                        </div>
+                        <div class="narrative-box">
+                            <p class="mb-2">Perhatikan dua kalimat berikut:</p>
+                            <p class="mb-1">(1) <span class="arabic-inline">اِشْتَرَيْتُ ثَلَاثَةَ كُتُبٍ</span> (Saya membeli 3 buku)</p>
+                            <p class="mb-1">(2) <span class="arabic-inline">اِشْتَرَيْتُ ثَلَاثٌ كُتُبٌ</span> (Saya membeli 3 buku)</p>
+                            <p>Evaluasi yang paling tepat terhadap kedua kalimat di atas adalah...</p>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots2" value="a" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) Kedua kalimat sama-sama benar karena artinya identik</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots2" value="b" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) Kalimat (1) benar karena menerapkan kaidah <span class="arabic-inline">المخالفة</span> (bilangan 3-10 berlawanan gender dengan benda) dan benda yang dihitung <span class="arabic-inline">مجرور بالإضافة</span>, sedangkan kalimat (2) salah</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots2" value="c" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) Kalimat (2) lebih tepat karena menggunakan bentuk muannats untuk kata <span class="arabic-inline">ثَلَاثٌ</span></span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots2" value="d" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) Kedua kalimat sama-sama salah karena seharusnya menggunakan angka 13</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal HOTS 3 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <div class="flex justify-between items-start mb-3">
+                            <p class="font-semibold text-white">Soal 3</p>
+                            <span class="hots-badge">HOTS - ANALISIS (C4)</span>
+                        </div>
+                        <div class="narrative-box">
+                            <p class="mb-2">Sungai Pua, Kabupaten Agam, terletak di dataran tinggi Sumatera Barat dengan ketinggian sekitar 500 mdpl. Sementara itu, kota Makkah Al-Mukarramah terletak di dataran rendah dengan iklim gurun. Seorang siswa yang baru pulang dari umroh berkata kepada temannya:</p>
+                            <p class="mb-2"><span class="arabic-inline">كانَ الْجَوُّ فِي مَكَّةَ حَارًّا جِدًّا، أَمَّا الْجَوُّ فِي سُومْبُوَا فَبَارِدٌ وَمُعْتَدِلٌ.</span></p>
+                            <p>Analisis yang paling tepat tentang penggunaan kaidah <span class="arabic-inline">كان وأخواتها</span> dalam kalimat di atas adalah...</p>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots3" value="a" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) <span class="arabic-inline">كانَ</span> digunakan untuk menceritakan kondisi cuaca Makkah di masa lampau (saat siswa berada di sana), sedangkan kondisi Sungai Pua dinyatakan dengan kalimat isim biasa karena masih berlangsung hingga kini</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots3" value="b" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) <span class="arabic-inline">كانَ</span> seharusnya digunakan untuk kedua kondisi karena keduanya sama-sama terjadi di masa lalu</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots3" value="c" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) Penggunaan <span class="arabic-inline">كانَ</span> salah karena seharusnya menggunakan <span class="arabic-inline">لَيْسَ</span> untuk negasi</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots3" value="d" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) <span class="arabic-inline">كانَ</span> tidak boleh digunakan untuk mendeskripsikan cuaca, hanya untuk manusia</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal HOTS 4 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <div class="flex justify-between items-start mb-3">
+                            <p class="font-semibold text-white">Soal 4</p>
+                            <span class="hots-badge">HOTS - KREASI (C6)</span>
+                        </div>
+                        <div class="narrative-box">
+                            <p class="mb-2">Dalam QS. Al-Furqan ayat 20, Allah SWT berfirman: <span class="arabic-inline">وَمَا أَرْسَلْنَا قَبْلَكَ مِنَ الْمُرْسَلِينَ إِلَّا إِنَّهُمْ لَيَأْكُلُونَ الطَّعَامَ وَيَمْشُونَ فِي الْأَسْوَاقِ</span>. Ayat ini menjelaskan bahwa para nabi biasa berjalan di pasar-pasar.</p>
+                            <p>Berdasarkan ayat tersebut, kreasi kalimat bahasa Arab yang paling tepat untuk menggambarkan etika seorang Muslim saat berbelanja di pasar tradisional Limo Jurai adalah...</p>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots4" value="a" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) <span class="arabic-inline">يَجِبُ عَلَى الْمُسْلِمِ أَنْ يَبْتَاعَ أَكْثَرَ مَا يَسْتَطِيعُ فِي السُّوقِ</span> (Seorang Muslim harus membeli sebanyak mungkin di pasar)</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots4" value="b" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) <span class="arabic-inline">يَنْبَغِي لِلْمُسْلِمِ أَنْ يَبْدَأَ بِالسَّلَامِ وَيَصْدُقَ فِي الْكَلَامِ وَيوفي بِالْكَيْلِ</span> (Seorang Muslim seharusnya memulai dengan salam, jujur dalam bicara, dan menyempurnakan timbangan)</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots4" value="c" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) <span class="arabic-inline">لَا يَجُوزُ لِلْمُسْلِمِ أَنْ يَمْشِيَ فِي السُّوقِ</span> (Tidak boleh bagi seorang Muslim berjalan di pasar)</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots4" value="d" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) <span class="arabic-inline">الْمُسْلِمُ يَشْتَرِي فَقَطْ فِي السُّوپَرْمَارْكيت</span> (Seorang Muslim hanya membeli di supermarket)</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal HOTS 5 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <div class="flex justify-between items-start mb-3">
+                            <p class="font-semibold text-white">Soal 5</p>
+                            <span class="hots-badge">HOTS - ANALISIS (C4)</span>
+                        </div>
+                        <div class="narrative-box">
+                            <p class="mb-2">Perhatikan data cuaca berikut dari dua wilayah berbeda:</p>
+                            <p class="mb-1">• <strong>Wilayah A:</strong> Suhu 42°C, kelembapan 15%, curah hujan 25 mm/tahun, didominasi gurun</p>
+                            <p class="mb-2">• <strong>Wilayah B:</strong> Suhu 22°C, kelembapan 80%, curah hujan 2500 mm/tahun, didominasi perbukitan hijau</p>
+                            <p>Berdasarkan data tersebut, analisis yang paling tepat tentang kemungkinan pakaian (<span class="arabic-inline">الْمَلَابِس</span>) yang digunakan oleh penduduk di kedua wilayah adalah...</p>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots5" value="a" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) Penduduk wilayah A menggunakan <span class="arabic-inline">المِعْطَفُ السَّمِيكُ</span> (jaket tebal), sedangkan wilayah B menggunakan <span class="arabic-inline">الثَّوْبُ الْخَفِيفُ</span> (pakaian tipis)</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots5" value="b" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) Penduduk wilayah A (panas & kering) menggunakan <span class="arabic-inline">الثَّوْبُ الْخَفِيفُ</span> dan <span class="arabic-inline">الْقُبَّعَةُ</span> (topi), sedangkan wilayah B (sejuk & basah) menggunakan <span class="arabic-inline">المِعْطَفُ</span> (jaket) dan <span class="arabic-inline">الْمِظَلَّةُ</span> (payung)</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots5" value="c" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) Kedua wilayah menggunakan pakaian yang sama karena tidak ada pengaruh cuaca</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots5" value="d" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) Penduduk wilayah B tidak membutuhkan pakaian apa pun karena cuacanya sejuk</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal HOTS 6 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <div class="flex justify-between items-start mb-3">
+                            <p class="font-semibold text-white">Soal 6</p>
+                            <span class="hots-badge">HOTS - EVALUASI (C5)</span>
+                        </div>
+                        <div class="narrative-box">
+                            <p class="mb-2">Seorang turis Arab dari Dubai berkunjung ke pasar tradisional di Sungai Pua. Ia ingin membeli <span class="arabic-inline">الْقَهْوَةُ</span> (kopi) khas Agam sebanyak 2 kg. Penjual berkata: <span class="arabic-inline">الْكِيلُو بِسِتِّينَ أَلْفَ رُوبِيَّةٍ</span>. Turis tersebut terkejut dan berkata: <span class="arabic-inline">يَا لِلَّهِ! هٰذَا غَالٍ جِدًّا عِنْدَنَا!</span></p>
+                            <p>Evaluasi yang paling tepat terhadap situasi tersebut ditinjau dari aspek linguistik dan budaya adalah...</p>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots6" value="a" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) Penjual telah salah menggunakan kaidah bilangan karena seharusnya <span class="arabic-inline">سِتُّونَ أَلْفًا</span></span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots6" value="b" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) Penjual benar menggunakan kaidah <span class="arabic-inline">الأعداد من 11 إلى 99</span> di mana benda yang dihitung <span class="arabic-inline">مفرد منصوب</span> (<span class="arabic-inline">أَلْفَ</span>), dan reaksi turis mencerminkan perbedaan persepsi nilai ekonomi antar negara</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots6" value="c" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) Turis seharusnya tidak terkejut karena harga kopi di seluruh dunia sama</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots6" value="d" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) Kalimat penjual salah karena seharusnya menggunakan <span class="arabic-inline">دِينَار</span> bukan <span class="arabic-inline">رُوبِيَّة</span></span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal HOTS 7 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <div class="flex justify-between items-start mb-3">
+                            <p class="font-semibold text-white">Soal 7</p>
+                            <span class="hots-badge">HOTS - ANALISIS (C4)</span>
+                        </div>
+                        <div class="narrative-box">
+                            <p class="mb-2">Perhatikan dialog berikut antara dua siswa MTsS Diniyah:</p>
+                            <p class="mb-1"><span class="arabic-inline">خَالِدٌ: الْجَوُّ الْيَوْمَ صَافٍ وَشَمْسٌ سَاطِعَةٌ.</span></p>
+                            <p class="mb-1"><span class="arabic-inline">سَعِيدٌ: نَعَمْ، لٰكِنَّنِي سَمِعْتُ أَنَّ الْمَطَرَ سَيَنْزِلُ مَسَاءً.</span></p>
+                            <p class="mb-2"><span class="arabic-inline">خَالِدٌ: إِذَنْ، لَنْ نَذْهَبَ إِلَى الْمَلْعَبِ بَعْدَ الظُّهْرِ.</span></p>
+                            <p>Analisis yang paling tepat tentang hubungan antara kondisi cuaca dengan aktivitas yang disebutkan dalam dialog adalah...</p>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots7" value="a" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) Cuaca cerah membuat mereka ingin pergi ke pasar, bukan ke lapangan</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots7" value="b" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) Prediksi hujan di sore hari menyebabkan pembatalan aktivitas olahraga di lapangan (<span class="arabic-inline">الْمَلْعَبُ</span>), menunjukkan hubungan kausal antara cuaca dan perencanaan aktivitas</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots7" value="c" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) Mereka akan tetap pergi ke lapangan meskipun hujan karena sudah terlanjur berencana</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots7" value="d" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) Cuaca tidak memiliki pengaruh apa pun terhadap aktivitas siswa</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal HOTS 8 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <div class="flex justify-between items-start mb-3">
+                            <p class="font-semibold text-white">Soal 8</p>
+                            <span class="hots-badge">HOTS - KREASI (C6)</span>
+                        </div>
+                        <div class="narrative-box">
+                            <p class="mb-2">Pemerintah Kabupaten Agam meluncurkan program "Limo Jurai Go Digital" untuk mempromosikan komoditas lokal seperti kopi, kakao, dan rendang ke pasar internasional. Seorang siswa MTs ditugaskan membuat deskripsi produk dalam bahasa Arab untuk menarik pembeli dari Timur Tengah.</p>
+                            <p>Kreasi kalimat promosi yang paling tepat dan efektif untuk komoditas <span class="arabic-inline">الْقَهْوَةُ</span> (kopi) khas Agam adalah...</p>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots8" value="a" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) <span class="arabic-inline">الْقَهْوَةُ رَخِيصَةٌ جِدًّا وَجَيِّدَةٌ</span> (Kopi sangat murah dan bagus)</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots8" value="b" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) <span class="arabic-inline">قَهْوَةُ لِيمُو جُرَاي مِنْ أَطْيَبِ وَأَجْوَدِ أَنْوَاعِ الْقَهْوَةِ فِي إِندُونِيسِيَا، تُزْرَعُ فِي الْأَرْضِ الْخَصْبَةِ عَلَى ارْتِفَاعِ خَمْسِمِائَةِ مِتْر</span> (Kopi Limo Jurai adalah salah satu kopi terbaik dan paling berkualitas di Indonesia, ditanam di tanah subur pada ketinggian 500 meter)</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots8" value="c" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) <span class="arabic-inline">لَا تَشْتَرِ الْقَهْوَةَ مِنْ لِيمُو جُرَاي</span> (Jangan beli kopi dari Limo Jurai)</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots8" value="d" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) <span class="arabic-inline">الْقَهْوَةُ مَرَّةٌ وَلَا تُعْجِبُنِي</span> (Kopi itu pahit dan saya tidak suka)</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal HOTS 9 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <div class="flex justify-between items-start mb-3">
+                            <p class="font-semibold text-white">Soal 9</p>
+                            <span class="hots-badge">HOTS - EVALUASI (C5)</span>
+                        </div>
+                        <div class="narrative-box">
+                            <p class="mb-2">Perhatikan empat kalimat berikut:</p>
+                            <p class="mb-1">(1) <span class="arabic-inline">أَصْبَحَ الْجَوُّ بَارِدًا فِي الصَّبَاحِ</span></p>
+                            <p class="mb-1">(2) <span class="arabic-inline">أَمْسَى السَّمَاءُ غَائِمًا</span></p>
+                            <p class="mb-1">(3) <span class="arabic-inline">كَانَ الْمَطَرُ غَزِيرًا أَمْسِ</span></p>
+                            <p class="mb-2">(4) <span class="arabic-inline">لَيْسَ الْجَوُّ حَارًّا الْيَوْمَ</span></p>
+                            <p>Evaluasi yang paling tepat tentang keempat kalimat di atas adalah...</p>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots9" value="a" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) Keempat kalimat salah karena tidak menggunakan fi'il mudhari'</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots9" value="b" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) Keempat kalimat benar karena semuanya menggunakan anggota <span class="arabic-inline">كان وأخواتها</span> (<span class="arabic-inline">أصبحَ، أمسى، كانَ، ليسَ</span>) untuk mendeskripsikan kondisi cuaca dengan khobar manshub</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots9" value="c" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) Hanya kalimat (1) dan (3) yang benar, sedangkan (2) dan (4) salah</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots9" value="d" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) <span class="arabic-inline">ليسَ</span> bukan termasuk anggota <span class="arabic-inline">كان وأخواتها</span></span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal HOTS 10 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <div class="flex justify-between items-start mb-3">
+                            <p class="font-semibold text-white">Soal 10</p>
+                            <span class="hots-badge">HOTS - ANALISIS (C4)</span>
+                        </div>
+                        <div class="narrative-box">
+                            <p class="mb-2">Dalam beberapa tahun terakhir, fenomena perubahan iklim (<span class="arabic-inline">التَّغَيُّرُ الْمُنَاخِيُّ</span>) menyebabkan musim kemarau di Sumatera Barat menjadi lebih panjang dan musim hujan lebih pendek. Dampaknya, petani di Limo Jurai mengalami gagal panen beberapa kali.</p>
+                            <p>Analisis yang paling tepat tentang hubungan antara fenomena ini dengan pembelajaran bahasa Arab adalah...</p>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots10" value="a" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) Perubahan iklim tidak ada kaitannya dengan pembelajaran bahasa Arab</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots10" value="b" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) Fenomena ini menjadi konteks autentik bagi siswa untuk mempelajari mufradat cuaca (<span class="arabic-inline">الْجَوُّ</span>), musim (<span class="arabic-inline">الْفُصُولُ</span>), dan pertanian (<span class="arabic-inline">الزِّرَاعَةُ</span>) sekaligus mentadabburi ayat-ayat Al-Qur'an tentang keseimbangan alam</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots10" value="c" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) Siswa hanya perlu menghafal istilah cuaca tanpa memahami konteksnya</span></label>
+                            <label class="flex items-start gap-3 cursor-pointer group"><input type="radio" name="hots10" value="d" class="hidden radio-luxury"><div class="w-5 h-5 mt-1 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot flex-shrink-0"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) Bahasa Arab tidak memiliki kosakata untuk menggambarkan perubahan iklim</span></label>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ============================================= -->
+            <!-- BAGIAN II: PILIHAN GANDA KOMPLEKS (10 SOAL) -->
+            <!-- ============================================= -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <div class="section-badge">📋 BAGIAN II</div>
+                <h2 class="font-serif text-2xl text-luxury-gold mb-2">Pilihan Ganda Kompleks</h2>
+                <p class="text-sm text-luxury-muted mb-6">⚠️ Pilih <strong class="text-luxury-gold">LEBIH DARI SATU</strong> jawaban yang benar (minimal 2, maksimal 4). Setiap soal bernilai <strong class="text-luxury-gold">10 poin</strong>. Jawaban benar semua = 10 poin, sebagian benar = 5 poin, salah = 0 poin.</p>
+                
+                <div class="space-y-8">
+                    
+                    <!-- Soal Kompleks 1 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-3">Soal 11. Yang termasuk mufradat (kosakata) <strong>barang kebutuhan pokok</strong> yang biasa dibeli di pasar adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex11" value="a" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) <span class="arabic-inline">الأَرُزُّ</span> (beras)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex11" value="b" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) <span class="arabic-inline">السُّكَّرُ</span> (gula)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex11" value="c" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) <span class="arabic-inline">الْمِظَلَّةُ</span> (payung)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex11" value="d" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) <span class="arabic-inline">الزَّيْتُ</span> (minyak)</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal Kompleks 2 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-3">Soal 12. Ciri-ciri <strong>pasar tradisional</strong> (<span class="arabic-inline">السُّوقُ التَّقْلِيدِيُّ</span>) yang membedakannya dari pasar modern adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex12" value="a" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) Terjadi tawar-menawar (<span class="arabic-inline">المُساومة</span>)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex12" value="b" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) Interaksi sosial antar pedagang dan pembeli hangat</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex12" value="c" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) Harga selalu tetap dan tidak bisa ditawar</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex12" value="d" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) Pembayaran umumnya tunai (<span class="arabic-inline">نَقْدًا</span>)</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal Kompleks 3 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-3">Soal 13. Yang termasuk <strong>fenomena cuaca</strong> (<span class="arabic-inline">ظَوَاهِرُ الْجَوِّ</span>) dalam bahasa Arab adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex13" value="a" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) <span class="arabic-inline">الْمَطَرُ</span> (hujan)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex13" value="b" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) <span class="arabic-inline">الرَّعْدُ</span> (petir)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex13" value="c" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) <span class="arabic-inline">الْبَحْرُ</span> (laut)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex13" value="d" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) <span class="arabic-inline">قَوْسُ الْقُزَحِ</span> (pelangi)</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal Kompleks 4 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-3">Soal 14. Pakaian yang <strong>tepat digunakan saat cuaca dingin</strong> (<span class="arabic-inline">الْجَوُّ الْبَارِدُ</span>) adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex14" value="a" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) <span class="arabic-inline">الْمِعْطَفُ</span> (jaket)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex14" value="b" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) <span class="arabic-inline">النَّظَّارَةُ الشَّمْسِيَّةُ</span> (kacamata hitam)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex14" value="c" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) <span class="arabic-inline">الْقُبَّعَةُ</span> (topi)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex14" value="d" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) <span class="arabic-inline">الْمِظَلَّةُ</span> (payung)</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal Kompleks 5 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-3">Soal 15. Yang termasuk <strong>anggota كان وأخواتها</strong> (Kana wa akhawatuha) adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex15" value="a" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) <span class="arabic-inline">أَصْبَحَ</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex15" value="b" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) <span class="arabic-inline">لَيْسَ</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex15" value="c" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) <span class="arabic-inline">إِنَّ</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex15" value="d" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) <span class="arabic-inline">أَمْسَى</span></span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal Kompleks 6 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-3">Soal 16. <strong>Aktivitas yang tepat dilakukan saat cuaca panas</strong> (<span class="arabic-inline">الْجَوُّ حَارٌّ</span>) adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex16" value="a" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) <span class="arabic-inline">السِّبَاحَةُ</span> (berenang)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex16" value="b" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) Minum air dingin yang banyak</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex16" value="c" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) Bermain sepak bola di lapangan terbuka siang hari</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex16" value="d" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) Berteduh di tempat rindang</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal Kompleks 7 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-3">Soal 17. <strong>Komoditas lokal khas Limo Jurai, Sungai Pua</strong> yang dapat dijual di pasar adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex17" value="a" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) <span class="arabic-inline">الْقَهْوَةُ</span> (kopi)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex17" value="b" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) <span class="arabic-inline">الْكاكاو</span> (kakao)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex17" value="c" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) <span class="arabic-inline">الْجَمَلُ</span> (unta)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex17" value="d" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) <span class="arabic-inline">الأَرُزُّ</span> (beras)</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal Kompleks 8 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-3">Soal 18. <strong>Etika belanja dalam Islam</strong> yang diajarkan oleh Rasulullah ﷺ adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex18" value="a" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) Jujur dalam menimbang (<span class="arabic-inline">الصِّدْقُ فِي الْكَيْلِ</span>)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex18" value="b" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) Tidak menyembunyikan cacat barang</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex18" value="c" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) Memulai dengan salam (<span class="arabic-inline">إِفْشَاءُ السَّلَامِ</span>)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex18" value="d" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) Menawar dengan cara memaksa penjual</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal Kompleks 9 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-3">Soal 19. Kata yang menunjukkan <strong>kondisi cuaca</strong> (<span class="arabic-inline">حَالَةُ الْجَوِّ</span>) adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex19" value="a" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) <span class="arabic-inline">غَائِمٌ</span> (berawan)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex19" value="b" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) <span class="arabic-inline">صَافٍ</span> (cerah)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex19" value="c" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) <span class="arabic-inline">الْبَائِعُ</span> (penjual)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex19" value="d" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) <span class="arabic-inline">مُعْتَدِلٌ</span> (sejuk)</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal Kompleks 10 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-3">Soal 20. <strong>Doa dan dzikir</strong> yang diajarkan Rasulullah ﷺ terkait cuaca adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex10" value="a" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) Doa ketika turun hujan: <span class="arabic-inline">اللَّهُمَّ صَيِّبًا نَافِعًا</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex10" value="b" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) Membaca <span class="arabic-inline">الْحَمْدُ لِلَّهِ</span> setelah hujan reda</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex10" value="c" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) Berlindung dari azab ketika angin kencang</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="checkbox" name="komplex10" value="d" class="hidden checkbox-luxury"><div class="w-5 h-5 rounded border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) Mengutuk cuaca ketika tidak sesuai keinginan</span></label>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ============================================= -->
+            <!-- BAGIAN III: BENAR / SALAH (5 SOAL) -->
+            <!-- ============================================= -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <div class="section-badge">✅❌ BAGIAN III</div>
+                <h2 class="font-serif text-2xl text-luxury-gold mb-2">Benar atau Salah</h2>
+                <p class="text-sm text-luxury-muted mb-6">⚠️ Tentukan apakah pernyataan berikut <strong class="text-luxury-gold">BENAR</strong> atau <strong class="text-luxury-gold">SALAH</strong>. Setiap soal bernilai <strong class="text-luxury-gold">10 poin</strong>.</p>
+                
+                <div class="space-y-6">
+                    
+                    <!-- Soal B/S 1 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-3">Soal 21. Dalam kaidah bilangan Arab, angka 3 sampai 10 memiliki hukum <span class="arabic-inline">مخالفة</span> (berlawanan gender) dengan benda yang dihitung.</p>
+                        <div class="flex gap-4">
+                            <label class="flex-1 flex items-center justify-center gap-2 p-3 rounded-lg border-2 border-luxury-gold/30 cursor-pointer hover:bg-luxury-gold/10 transition-colors"><input type="radio" name="bs21" value="benar" class="hidden radio-luxury"><span class="text-luxury-gold font-semibold">✓ BENAR</span></label>
+                            <label class="flex-1 flex items-center justify-center gap-2 p-3 rounded-lg border-2 border-luxury-gold/30 cursor-pointer hover:bg-luxury-gold/10 transition-colors"><input type="radio" name="bs21" value="salah" class="hidden radio-luxury"><span class="text-red-400 font-semibold">✗ SALAH</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal B/S 2 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-3">Soal 22. Kota Makkah memiliki iklim yang lebih dingin dibandingkan Sungai Pua karena terletak di dataran tinggi.</p>
+                        <div class="flex gap-4">
+                            <label class="flex-1 flex items-center justify-center gap-2 p-3 rounded-lg border-2 border-luxury-gold/30 cursor-pointer hover:bg-luxury-gold/10 transition-colors"><input type="radio" name="bs22" value="benar" class="hidden radio-luxury"><span class="text-luxury-gold font-semibold">✓ BENAR</span></label>
+                            <label class="flex-1 flex items-center justify-center gap-2 p-3 rounded-lg border-2 border-luxury-gold/30 cursor-pointer hover:bg-luxury-gold/10 transition-colors"><input type="radio" name="bs22" value="salah" class="hidden radio-luxury"><span class="text-red-400 font-semibold">✗ SALAH</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal B/S 3 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-3">Soal 23. Kata <span class="arabic-inline">يَشْتَرِي</span> berarti "menjual" dan <span class="arabic-inline">يَبِيعُ</span> berarti "membeli".</p>
+                        <div class="flex gap-4">
+                            <label class="flex-1 flex items-center justify-center gap-2 p-3 rounded-lg border-2 border-luxury-gold/30 cursor-pointer hover:bg-luxury-gold/10 transition-colors"><input type="radio" name="bs23" value="benar" class="hidden radio-luxury"><span class="text-luxury-gold font-semibold">✓ BENAR</span></label>
+                            <label class="flex-1 flex items-center justify-center gap-2 p-3 rounded-lg border-2 border-luxury-gold/30 cursor-pointer hover:bg-luxury-gold/10 transition-colors"><input type="radio" name="bs23" value="salah" class="hidden radio-luxury"><span class="text-red-400 font-semibold">✗ SALAH</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal B/S 4 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-3">Soal 24. <span class="arabic-inline">كانَ الْجَوُّ بَارِدًا</span> adalah contoh kalimat yang menggunakan kaidah <span class="arabic-inline">كان وأخواتها</span> untuk mendeskripsikan kondisi cuaca di masa lampau.</p>
+                        <div class="flex gap-4">
+                            <label class="flex-1 flex items-center justify-center gap-2 p-3 rounded-lg border-2 border-luxury-gold/30 cursor-pointer hover:bg-luxury-gold/10 transition-colors"><input type="radio" name="bs24" value="benar" class="hidden radio-luxury"><span class="text-luxury-gold font-semibold">✓ BENAR</span></label>
+                            <label class="flex-1 flex items-center justify-center gap-2 p-3 rounded-lg border-2 border-luxury-gold/30 cursor-pointer hover:bg-luxury-gold/10 transition-colors"><input type="radio" name="bs24" value="salah" class="hidden radio-luxury"><span class="text-red-400 font-semibold">✗ SALAH</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal B/S 5 -->
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-3">Soal 25. Dalam Al-Qur'an, Allah SWT menjelaskan bahwa para nabi tidak pernah berjalan di pasar-pasar karena itu tidak pantas bagi mereka.</p>
+                        <div class="flex gap-4">
+                            <label class="flex-1 flex items-center justify-center gap-2 p-3 rounded-lg border-2 border-luxury-gold/30 cursor-pointer hover:bg-luxury-gold/10 transition-colors"><input type="radio" name="bs25" value="benar" class="hidden radio-luxury"><span class="text-luxury-gold font-semibold">✓ BENAR</span></label>
+                            <label class="flex-1 flex items-center justify-center gap-2 p-3 rounded-lg border-2 border-luxury-gold/30 cursor-pointer hover:bg-luxury-gold/10 transition-colors"><input type="radio" name="bs25" value="salah" class="hidden radio-luxury"><span class="text-red-400 font-semibold">✗ SALAH</span></label>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ============================================= -->
+            <!-- BAGIAN IV: MENJODOHKAN (5 SOAL) -->
+            <!-- ============================================= -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <div class="section-badge">🔗 BAGIAN IV</div>
+                <h2 class="font-serif text-2xl text-luxury-gold mb-2">Menjodohkan</h2>
+                <p class="text-sm text-luxury-muted mb-6">⚠️ Pasangkan kata/frasa di <strong class="text-luxury-gold">KOLOM A</strong> dengan arti yang tepat di <strong class="text-luxury-gold">KOLOM B</strong>. Setiap soal bernilai <strong class="text-luxury-gold">10 poin</strong>.</p>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-luxury-gold/30">
+                                <th class="p-3 text-luxury-gold font-semibold w-12">No</th>
+                                <th class="p-3 text-luxury-gold font-semibold">KOLOM A (Arab)</th>
+                                <th class="p-3 text-luxury-gold font-semibold">Jawaban</th>
+                                <th class="p-3 text-luxury-gold font-semibold">KOLOM B (Arti)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-luxury-muted divide-y divide-luxury-gold/10">
+                            <tr>
+                                <td class="p-3 font-bold text-white">26</td>
+                                <td class="p-3 arabic-inline text-lg">الْمِظَلَّةُ</td>
+                                <td class="p-3">
+                                    <select name="match26" class="match-select">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="A">A. Jaket</option>
+                                        <option value="B">B. Payung</option>
+                                        <option value="C">C. Topi</option>
+                                        <option value="D">D. Petir</option>
+                                        <option value="E">E. Pelangi</option>
+                                    </select>
+                                </td>
+                                <td class="p-3 text-xs">A. Jaket | B. Payung | C. Topi | D. Petir | E. Pelangi</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-white">27</td>
+                                <td class="p-3 arabic-inline text-lg">الرَّعْدُ</td>
+                                <td class="p-3">
+                                    <select name="match27" class="match-select">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="A">A. Jaket</option>
+                                        <option value="B">B. Payung</option>
+                                        <option value="C">C. Topi</option>
+                                        <option value="D">D. Petir</option>
+                                        <option value="E">E. Pelangi</option>
+                                    </select>
+                                </td>
+                                <td class="p-3 text-xs">A. Jaket | B. Payung | C. Topi | D. Petir | E. Pelangi</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-white">28</td>
+                                <td class="p-3 arabic-inline text-lg">الْمِعْطَفُ</td>
+                                <td class="p-3">
+                                    <select name="match28" class="match-select">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="A">A. Jaket</option>
+                                        <option value="B">B. Payung</option>
+                                        <option value="C">C. Topi</option>
+                                        <option value="D">D. Petir</option>
+                                        <option value="E">E. Pelangi</option>
+                                    </select>
+                                </td>
+                                <td class="p-3 text-xs">A. Jaket | B. Payung | C. Topi | D. Petir | E. Pelangi</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-white">29</td>
+                                <td class="p-3 arabic-inline text-lg">قَوْسُ الْقُزَحِ</td>
+                                <td class="p-3">
+                                    <select name="match29" class="match-select">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="A">A. Jaket</option>
+                                        <option value="B">B. Payung</option>
+                                        <option value="C">C. Topi</option>
+                                        <option value="D">D. Petir</option>
+                                        <option value="E">E. Pelangi</option>
+                                    </select>
+                                </td>
+                                <td class="p-3 text-xs">A. Jaket | B. Payung | C. Topi | D. Petir | E. Pelangi</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-white">30</td>
+                                <td class="p-3 arabic-inline text-lg">الْقُبَّعَةُ</td>
+                                <td class="p-3">
+                                    <select name="match30" class="match-select">
+                                        <option value="">-- Pilih --</option>
+                                        <option value="A">A. Jaket</option>
+                                        <option value="B">B. Payung</option>
+                                        <option value="C">C. Topi</option>
+                                        <option value="D">D. Petir</option>
+                                        <option value="E">E. Pelangi</option>
+                                    </select>
+                                </td>
+                                <td class="p-3 text-xs">A. Jaket | B. Payung | C. Topi | D. Petir | E. Pelangi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ============================================= -->
+            <!-- BAGIAN V: ESSAY (5 SOAL) -->
+            <!-- ============================================= -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <div class="section-badge">✍️ BAGIAN V</div>
+                <h2 class="font-serif text-2xl text-luxury-gold mb-2">Essay (Uraian)</h2>
+                <p class="text-sm text-luxury-muted mb-6">⚠️ Jawablah pertanyaan berikut dengan lengkap dan jelas. Setiap soal bernilai <strong class="text-luxury-gold">20 poin</strong>.</p>
+                
+                <div class="space-y-6">
+                    
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-2">Soal 31. (Analisis - C4)</p>
+                        <p class="text-luxury-muted mb-3">Analisislah perbedaan antara <strong>pasar tradisional</strong> (<span class="arabic-inline">السُّوقُ التَّقْلِيدِيُّ</span>) di Limo Jurai dengan <strong>pasar modern</strong> (<span class="arabic-inline">السُّوقُ الْحَدِيثُ</span>) di Sungai Pua dalam minimal 5 aspek! Sertakan kosa kata bahasa Arab yang relevan untuk setiap aspek!</p>
+                        <textarea class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors h-40" placeholder="Tuliskan jawaban analisis Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-2">Soal 32. (Kreasi - C6)</p>
+                        <p class="text-luxury-muted mb-3">Buatlah sebuah <strong>dialog hiwar</strong> (minimal 8 kalimat) antara seorang pembeli dan penjual di pasar tradisional Limo Jurai! Dialog harus memuat: salam, tawar-menawar, penggunaan angka, dan doa setelah transaksi!</p>
+                        <textarea class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors h-40" placeholder="Tuliskan dialog Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-2">Soal 33. (Evaluasi - C5)</p>
+                        <p class="text-luxury-muted mb-3">Jelaskan kaidah <strong>bilangan Arab</strong> (<span class="arabic-inline">الأَعْدَادُ</span>) untuk: (a) angka 1-2, (b) angka 3-10, (c) angka 11-99, dan (d) angka 100! Berikan masing-masing 2 contoh kalimat yang berkaitan dengan aktivitas belanja!</p>
+                        <textarea class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors h-40" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-2">Soal 34. (Analisis - C4)</p>
+                        <p class="text-luxury-muted mb-3">Bagaimana <strong>kondisi cuaca di Limo Jurai, Sungai Pua</strong> memengaruhi aktivitas harian siswa MTsS Diniyah? Analisislah dalam minimal 4 aspek (pakaian, transportasi, aktivitas belajar, dan pertanian)! Hubungkan dengan mufradat cuaca yang telah dipelajari!</p>
+                        <textarea class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors h-40" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="p-5 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-semibold text-white mb-2">Soal 35. (Kreasi & Integrasi - C6)</p>
+                        <p class="text-luxury-muted mb-3">Integrasikan nilai-nilai <strong>Islam</strong> dengan pembelajaran bahasa Arab tentang aktivitas belanja dan cuaca! Tuliskan minimal 3 ayat Al-Qur'an atau hadis yang berkaitan, serta jelaskan bagaimana nilai-nilai tersebut dapat diterapkan oleh siswa MTsS Diniyah dalam kehidupan sehari-hari!</p>
+                        <textarea class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors h-40" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Submit Button -->
+            <div class="flex justify-center pt-6">
+                <button type="submit" class="btn-luxury px-12 py-4 rounded-full text-lg font-bold flex items-center gap-3 shadow-lg shadow-luxury-gold/20">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    ✉️ KIRIM JAWABAN & LIHAT HASIL
+                </button>
+            </div>
+        </form>
+
+        <!-- Hasil UTS -->
+        <section id="resultSection" class="hidden mt-12 glass-card p-8 rounded-2xl border-2 border-luxury-gold/40 bg-luxury-gold/5">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-luxury-gold text-luxury-black mb-4">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                </div>
+                <h2 class="font-serif text-3xl font-bold text-white mb-2">Ujian Tengah Semester Selesai!</h2>
+                <p class="text-luxury-muted">Berikut adalah ringkasan hasil penilaian otomatis Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-8">
+                <div class="bg-luxury-black/50 p-4 rounded-xl text-center border border-luxury-gold/20">
+                    <p class="text-xs text-luxury-muted mb-1">PG HOTS</p>
+                    <p class="text-xl font-bold text-luxury-gold" id="scoreHOTS">0/100</p>
+                </div>
+                <div class="bg-luxury-black/50 p-4 rounded-xl text-center border border-luxury-gold/20">
+                    <p class="text-xs text-luxury-muted mb-1">PG Kompleks</p>
+                    <p class="text-xl font-bold text-luxury-gold" id="scoreKomplex">0/100</p>
+                </div>
+                <div class="bg-luxury-black/50 p-4 rounded-xl text-center border border-luxury-gold/20">
+                    <p class="text-xs text-luxury-muted mb-1">B/S</p>
+                    <p class="text-xl font-bold text-luxury-gold" id="scoreBS">0/50</p>
+                </div>
+                <div class="bg-luxury-black/50 p-4 rounded-xl text-center border border-luxury-gold/20">
+                    <p class="text-xs text-luxury-muted mb-1">Menjodohkan</p>
+                    <p class="text-xl font-bold text-luxury-gold" id="scoreMatch">0/50</p>
+                </div>
+                <div class="bg-luxury-black/50 p-4 rounded-xl text-center border border-luxury-gold/20">
+                    <p class="text-xs text-luxury-muted mb-1">Essay</p>
+                    <p class="text-xl font-bold text-luxury-gold" id="scoreEssay">Menunggu</p>
+                </div>
+            </div>
+
+            <div class="bg-luxury-gold/10 p-6 rounded-xl border border-luxury-gold/40 text-center mb-8">
+                <p class="text-sm text-luxury-muted mb-2">TOTAL SKOR OTOMATIS (Tanpa Essay)</p>
+                <p class="text-4xl font-bold text-gold-gradient" id="totalScore">0/300</p>
+                <p class="text-xs text-luxury-muted mt-2">* Essay (100 poin) akan dinilai manual oleh guru</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-3 flex-wrap">
+                <button onclick="downloadPDF()" class="btn-outline px-5 py-3 rounded-full text-sm font-medium flex items-center justify-center gap-2 hover:bg-luxury-gold hover:text-luxury-black transition-all">
+                    📥 UNDUH PDF LENGKAP
+                </button>
+                <button onclick="downloadScoreOnly()" class="btn-outline px-5 py-3 rounded-full text-sm font-medium flex items-center justify-center gap-2 hover:bg-luxury-gold hover:text-luxury-black transition-all">
+                    📊 UNDUH SKOR SAJA
+                </button>
+                <a href="mailto:rizkafauzia776@gmail.com?subject=Hasil%20UTS%20-%20Al-Arabiyyah%20Baina%20Yadaik%201B&body=Berikut%20adalah%20hasil%20UTS%20saya." class="btn-outline px-5 py-3 rounded-full text-sm font-medium flex items-center justify-center gap-2 hover:bg-luxury-gold hover:text-luxury-black transition-all">
+                    ✉️ Kirim Email Guru
+                </a>
+                <button onclick="location.reload()" class="btn-luxury px-5 py-3 rounded-full text-sm font-medium flex items-center justify-center gap-2">
+                    🔄 MULAI ULANG
+                </button>
+            </div>
+        </section>
+
+        <!-- Navigation Buttons -->
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-12 pt-8 border-t border-luxury-gold/20">
+            <a href="index.html" class="btn-outline px-6 py-3 rounded-full text-sm font-medium flex items-center gap-2 w-full sm:w-auto justify-center">
+                🏠 Kembali ke Beranda
+            </a>
+            <div class="flex gap-4 w-full sm:w-auto">
+                <a href="1.html" class="btn-outline px-6 py-3 rounded-full text-sm font-medium flex items-center gap-2 flex-1 sm:flex-none justify-center">
+                    📖 Pertemuan 1
+                </a>
+                <a href="3.html" class="btn-luxury px-6 py-3 rounded-full text-sm font-medium flex items-center gap-2 flex-1 sm:flex-none justify-center">
+                    Pertemuan 3 →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-luxury-gold/10 bg-luxury-black py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 text-sm">
+                <div>
+                    <h4 class="font-serif text-lg text-luxury-gold mb-2">Al-‘Arabiyyah Baina Yadaik 1B</h4>
+                    <p class="text-luxury-muted">Buku ajar bahasa Arab komunikatif untuk siswa MTs. Teori, praktik, dan aplikasi kontekstual.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-3">Navigasi</h4>
+                    <ul class="space-y-2 text-luxury-muted">
+                        <li><a href="index.html" class="hover:text-luxury-gold transition-colors">Beranda</a></li>
+                        <li><a href="index.html#tentang" class="hover:text-luxury-gold transition-colors">Tentang Buku</a></li>
+                        <li><a href="index.html#kurikulum" class="hover:text-luxury-gold transition-colors">Daftar Pertemuan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-3">Kontak Penulis</h4>
+                    <ul class="space-y-2 text-luxury-muted">
+                        <li><a href="mailto:rizkafauzia776@gmail.com" class="hover:text-luxury-gold transition-colors">rizkafauzia776@gmail.com</a></li>
+                        <li>MTsS Diniyah Limo Jurai</li>
+                        <li>Sungai Pua, Kab. Agam</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-luxury-gold/10 text-center text-luxury-muted text-xs">
+                &copy; 2026 Rizka Fauzia, S.Pd. Hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Perfect Exam Functionality -->
+    <script>
+        document.getElementById('examForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nama = document.getElementById('nama').value.trim();
+            const nis = document.getElementById('nis').value.trim();
+            
+            if(!nama || !nis) {
+                alert('⚠️ Isi Nama Lengkap dan NIS terlebih dahulu!');
+                return;
+            }
+
+            // ===== KUNCI JAWABAN =====
+            
+            // Bagian I: PG HOTS (10 soal × 10 poin)
+            const hotsAnswers = {
+                hots1: 'b', hots2: 'b', hots3: 'a', hots4: 'b', hots5: 'b',
+                hots6: 'b', hots7: 'b', hots8: 'b', hots9: 'b', hots10: 'b'
+            };
+
+            let scoreHOTS = 0;
+            for(let i=1; i<=10; i++) {
+                const selected = document.querySelector(`input[name="hots${i}"]:checked`);
+                if(selected && selected.value === hotsAnswers[`hots${i}`]) {
+                    scoreHOTS += 10;
+                }
+            }
+
+            // Bagian II: PG Kompleks (10 soal × 10 poin)
+            // Kunci: semua benar jika memilih semua jawaban yang tepat
+            const komplexAnswers = {
+                komplex11: ['a', 'b', 'd'],       // beras, gula, minyak
+                komplex12: ['a', 'b', 'd'],       // tawar-menawar, interaksi hangat, tunai
+                komplex13: ['a', 'b', 'd'],       // hujan, petir, pelangi
+                komplex14: ['a', 'c'],            // jaket, topi
+                komplex15: ['a', 'b', 'd'],       // أصبح, ليس, أمسى
+                komplex16: ['a', 'b', 'd'],       // renang, minum dingin, berteduh
+                komplex17: ['a', 'b', 'd'],       // kopi, kakao, beras
+                komplex18: ['a', 'b', 'c'],       // jujur, tidak sembunyikan cacat, salam
+                komplex19: ['a', 'b', 'd'],       // berawan, cerah, sejuk
+                komplex10: ['a', 'b', 'c']        // doa hujan, hamdalah, berlindung
+            };
+
+            let scoreKomplex = 0;
+            for(let i=11; i<=20; i++) {
+                const key = `komplex${i}`;
+                const selected = document.querySelectorAll(`input[name="${key}"]:checked`);
+                const selectedValues = Array.from(selected).map(s => s.value).sort();
+                const correctValues = [...komplexAnswers[key]].sort();
+                
+                // Jika jawaban persis sama dengan kunci
+                if(JSON.stringify(selectedValues) === JSON.stringify(correctValues)) {
+                    scoreKomplex += 10;
+                } 
+                // Jika sebagian benar (minimal 1 benar dan tidak ada yang salah)
+                else if(selectedValues.length > 0 && selectedValues.every(v => correctValues.includes(v))) {
+                    scoreKomplex += 5;
+                }
+            }
+
+            // Bagian III: Benar/Salah (5 soal × 10 poin)
+            const bsAnswers = {
+                bs21: 'benar',   // المخالفة benar untuk 3-10
+                bs22: 'salah',   // Makkah panas, bukan dingin
+                bs23: 'salah',   // terbalik: يشتري=membeli, يبيع=menjual
+                bs24: 'benar',   // benar menggunakan كان
+                bs25: 'salah'    // nabi justru berjalan di pasar
+            };
+
+            let scoreBS = 0;
+            for(let i=21; i<=25; i++) {
+                const selected = document.querySelector(`input[name="bs${i}"]:checked`);
+                if(selected && selected.value === bsAnswers[`bs${i}`]) {
+                    scoreBS += 10;
+                }
+            }
+
+            // Bagian IV: Menjodohkan (5 soal × 10 poin)
+            const matchAnswers = {
+                match26: 'B',  // المظلة = Payung
+                match27: 'D',  // الرعد = Petir
+                match28: 'A',  // المعطف = Jaket
+                match29: 'E',  // قوس قزح = Pelangi
+                match30: 'C'   // القبعة = Topi
+            };
+
+            let scoreMatch = 0;
+            for(let i=26; i<=30; i++) {
+                const selected = document.querySelector(`select[name="match${i}"]`);
+                if(selected && selected.value === matchAnswers[`match${i}`]) {
+                    scoreMatch += 10;
+                }
+            }
+
+            // Total Skor Otomatis (tanpa essay)
+            const totalAuto = scoreHOTS + scoreKomplex + scoreBS + scoreMatch;
+
+            // Tampilkan Hasil
+            document.getElementById('resultSection').classList.remove('hidden');
+            document.getElementById('scoreHOTS').innerText = scoreHOTS + '/100';
+            document.getElementById('scoreKomplex').innerText = scoreKomplex + '/100';
+            document.getElementById('scoreBS').innerText = scoreBS + '/50';
+            document.getElementById('scoreMatch').innerText = scoreMatch + '/50';
+            document.getElementById('totalScore').innerText = totalAuto + '/300';
+            
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Disable form
+            const inputs = document.querySelectorAll('#examForm input, #examForm textarea, #examForm select');
+            inputs.forEach(input => input.disabled = true);
+            document.querySelector('button[type="submit"]').classList.add('hidden');
+        });
+
+        // Fungsi Unduh PDF Lengkap
+        function downloadPDF() {
+            const element = document.getElementById('examContent');
+            const nama = document.getElementById('nama').value || 'Siswa';
+            const nis = document.getElementById('nis').value || '0000';
+            
+            const opt = {
+                margin: 0.4,
+                filename: `UTS_Al-Arabiyyah_1B_${nama}_${nis}.pdf`,
+                image: { type: 'jpeg', quality: 0.95 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            
+            const btn = event.target.closest('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '⏳ Memproses PDF...';
+            btn.disabled = true;
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        }
+
+        // Fungsi Unduh Skor Saja
+        function downloadScoreOnly() {
+            const nama = document.getElementById('nama').value || 'Siswa';
+            const nis = document.getElementById('nis').value || '0000';
+            const kelas = document.getElementById('kelas').value || '-';
+            const tanggal = document.getElementById('tanggal').value || new Date().toISOString().split('T')[0];
+            
+            const scoreContent = `
+                <div style="font-family: Arial, sans-serif; padding: 40px; max-width: 700px; margin: auto; background: #0a0a0a; color: #e5e5e5;">
+                    <div style="text-align: center; border-bottom: 3px solid #d4af37; padding-bottom: 20px; margin-bottom: 25px;">
+                        <h1 style="color: #d4af37; margin: 0; font-size: 1.5em;">Al-'Arabiyyah Baina Yadaik 1B</h1>
+                        <h2 style="color: #f3e5ab; margin: 8px 0;">Hasil Ujian Tengah Semester (UTS)</h2>
+                        <p style="color: #a3a3a3; margin: 0;">Pertemuan 1 (التسوق) & Pertemuan 2 (الجو)</p>
+                    </div>
+                    <div style="margin-bottom: 25px; background: #1a1a1a; padding: 15px; border-radius: 8px;">
+                        <p style="margin: 5px 0;"><strong style="color: #d4af37;">Nama:</strong> ${nama}</p>
+                        <p style="margin: 5px 0;"><strong style="color: #d4af37;">NIS:</strong> ${nis}</p>
+                        <p style="margin: 5px 0;"><strong style="color: #d4af37;">Kelas:</strong> ${kelas}</p>
+                        <p style="margin: 5px 0;"><strong style="color: #d4af37;">Tanggal:</strong> ${tanggal}</p>
+                    </div>
+                    <div style="background: #1a1a1a; padding: 20px; border-radius: 10px; border: 1px solid #d4af37;">
+                        <h3 style="color: #d4af37; margin-top: 0; text-align: center;">Rincian Nilai</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr style="border-bottom: 1px solid #d4af37;">
+                                <td style="padding: 8px;"><strong>Bagian I: PG HOTS</strong></td>
+                                <td style="padding: 8px; text-align: right; color: #f3e5ab;"><strong>${document.getElementById('scoreHOTS').innerText}</strong></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #333;">
+                                <td style="padding: 8px;"><strong>Bagian II: PG Kompleks</strong></td>
+                                <td style="padding: 8px; text-align: right; color: #f3e5ab;"><strong>${document.getElementById('scoreKomplex').innerText}</strong></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #333;">
+                                <td style="padding: 8px;"><strong>Bagian III: Benar/Salah</strong></td>
+                                <td style="padding: 8px; text-align: right; color: #f3e5ab;"><strong>${document.getElementById('scoreBS').innerText}</strong></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #333;">
+                                <td style="padding: 8px;"><strong>Bagian IV: Menjodohkan</strong></td>
+                                <td style="padding: 8px; text-align: right; color: #f3e5ab;"><strong>${document.getElementById('scoreMatch').innerText}</strong></td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #333;">
+                                <td style="padding: 8px;"><strong>Bagian V: Essay</strong></td>
+                                <td style="padding: 8px; text-align: right; color: #f3e5ab;"><strong>Menunggu Penilaian</strong></td>
+                            </tr>
+                            <tr style="background: rgba(212,175,55,0.1);">
+                                <td style="padding: 12px; font-size: 1.2em;"><strong style="color: #d4af37;">TOTAL OTOMATIS</strong></td>
+                                <td style="padding: 12px; text-align: right; font-size: 1.3em;"><strong style="color: #f3e5ab;">${document.getElementById('totalScore').innerText}</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div style="text-align: center; margin-top: 30px; color: #a3a3a3; font-size: 0.9em;">
+                        <p style="margin: 5px 0;">MTsS Diniyah Limo Jurai, Sungai Pua</p>
+                        <p style="margin: 5px 0;">Guru: <strong style="color: #d4af37;">Rizka Fauzia, S.Pd</strong></p>
+                    </div>
+                </div>
+            `;
+            
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = scoreContent;
+            document.body.appendChild(tempDiv);
+            
+            const opt = {
+                margin: 0.5,
+                filename: `Skor_UTS_${nama}_${nis}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            };
+            
+            html2pdf().set(opt).from(tempDiv).save().then(() => {
+                document.body.removeChild(tempDiv);
+            });
+        }
+    </script>
+</body>
+</html>

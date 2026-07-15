@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 1 - التسوق (Belanja) | Al-‘Arabiyyah Baina Yadaik 1B</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Config for Luxury Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: {
+                            black: '#0a0a0a',
+                            dark: '#121212',
+                            card: '#1a1a1a',
+                            gold: '#d4af37',
+                            goldLight: '#f3e5ab',
+                            goldDark: '#aa8c2c',
+                            text: '#e5e5e5',
+                            muted: '#a3a3a3'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa8c2c 100%)',
+                        'dark-gradient': 'radial-gradient(circle at top right, #1a1a1a 0%, #0a0a0a 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #0a0a0a; color: #e5e5e5; }
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa8c2c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        .btn-luxury {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+            color: #0a0a0a;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-luxury:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        .btn-outline {
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: #d4af37;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            line-height: 2.2;
+            font-size: 1.5rem;
+            color: #f3e5ab;
+        }
+        .arabic-inline {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            font-size: 1.25rem;
+            color: #f3e5ab;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-dark-gradient min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-card border-b border-luxury-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <a href="index.html" class="font-serif text-xl font-bold text-gold-gradient hover:opacity-80 transition-opacity">
+                        ← Kembali ke Beranda
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm">
+                    <a href="index.html#tentang" class="text-luxury-muted hover:text-luxury-gold transition-colors">Tentang Buku</a>
+                    <a href="index.html#kurikulum" class="text-luxury-muted hover:text-luxury-gold transition-colors">Daftar Pertemuan</a>
+                    <a href="index.html#penulis" class="text-luxury-muted hover:text-luxury-gold transition-colors">Penulis</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
+        
+        <!-- Header Pertemuan -->
+        <div class="text-center mb-12">
+            <span class="inline-block px-4 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-sm font-medium mb-4">
+                PERTEMUAN 1
+            </span>
+            <h1 class="font-serif text-4xl md:text-5xl font-bold text-white mb-4">
+                <span class="arabic-inline">التسوق</span> <br>
+                <span class="text-gold-gradient">Belanja dalam Kehidupan Sehari-hari</span>
+            </h1>
+            <p class="text-lg text-luxury-muted max-w-3xl mx-auto leading-relaxed">
+                Menguasai kosakata belanja, angka, mata uang, dan dialog komunikatif di pasar tradisional maupun modern. Mengintegrasikan konteks lokal Limo Jurai, Sungai Pua dengan standar bahasa Arab internasional.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 mt-6 text-xs">
+                <span class="px-3 py-1 bg-luxury-gold/10 text-luxury-gold rounded-full">🎯 4 Maharah</span>
+                <span class="px-3 py-1 bg-luxury-gold/10 text-luxury-gold rounded-full">📚 25+ Mufradat</span>
+                <span class="px-3 py-1 bg-luxury-gold/10 text-luxury-gold rounded-full">🗣️ 2 Dialog</span>
+                <span class="px-3 py-1 bg-luxury-gold/10 text-luxury-gold rounded-full">🔢 Angka 1-100</span>
+            </div>
+        </div>
+
+        <!-- Content Sections -->
+        <div class="space-y-8">
+            
+            <!-- Section A -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-2xl text-luxury-gold mb-4">A. Pengantar Tema التسوق (Belanja)</h2>
+                <p class="text-luxury-muted leading-relaxed mb-4">
+                    <span class="arabic-inline">التسوق</span> (At-Tasawwuq) atau berbelanja merupakan salah satu aktivitas paling dasar dalam kehidupan manusia. Dalam bahasa Arab, kata ini berasal dari akar kata <span class="arabic-inline">س و ق</span> yang berarti "menggerakkan" atau "mengantar", kemudian berkembang menjadi <span class="arabic-inline">السوق</span> (As-Suuq) yang berarti "pasar" — tempat orang bergerak untuk bertransaksi.
+                </p>
+                <p class="text-luxury-muted leading-relaxed mb-4">
+                    Dalam Al-Qur'an, aktivitas pasar disebutkan secara eksplisit, antara lain dalam <strong class="text-white">QS. Al-Furqan [25]: 20</strong>:
+                </p>
+                <div class="bg-luxury-black/50 p-5 rounded-xl border-l-4 border-luxury-gold mb-4">
+                    <p class="arabic-text text-center mb-3">وَجَعَلْنَا بَعْضَكُمْ لِبَعْضٍ فِتْنَةً أَتَصْبِرُونَ</p>
+                    <p class="text-sm text-luxury-muted italic text-center">"Dan Kami jadikan sebagian kamu bagi sebagian yang lain sebagai cobaan, supaya kamu bersabar..."</p>
+                </div>
+                <p class="text-luxury-muted leading-relaxed">
+                    Para ulama juga menafsirkan ayat <span class="arabic-inline">وَمَا أَرْسَلْنَا قَبْلَكَ مِنَ الْمُرْسَلِينَ إِلَّا إِنَّهُمْ لَيَأْكُلُونَ الطَّعَامَ وَيَمْشُونَ فِي الْأَسْوَاقِ</span> (QS. Al-Furqan: 20) sebagai bukti bahwa berjalan di pasar adalah sunnatullah para nabi — termasuk Rasulullah ﷺ yang biasa berbelanja di pasar Madinah.
+                </p>
+            </section>
+
+            <!-- Section B: Mufradat -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-2xl text-luxury-gold mb-4">B. Mufradat (Kosakata) Penting</h2>
+                <p class="text-luxury-muted mb-6">Berikut adalah kosakata inti yang harus dikuasai siswa pada pertemuan ini:</p>
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-luxury-black/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-luxury-gold mb-3">🏪 Tempat Belanja</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex justify-between"><span class="text-luxury-muted">Pasar</span><span class="arabic-inline">السُّوْقُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Supermarket</span><span class="arabic-inline">السُّوپَرْمَارْكيت</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Toko</span><span class="arabic-inline">المَتْجَرُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Warung</span><span class="arabic-inline">الدُّكَّانُ</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-luxury-black/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-luxury-gold mb-3">🛍️ Barang Kebutuhan</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex justify-between"><span class="text-luxury-muted">Beras</span><span class="arabic-inline">الأَرُزُّ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Gula</span><span class="arabic-inline">السُّكَّرُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Minyak</span><span class="arabic-inline">الزَّيْتُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Sayur</span><span class="arabic-inline">الخُضَارُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Buah</span><span class="arabic-inline">الفَاكِهَةُ</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-luxury-black/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-luxury-gold mb-3">💰 Transaksi</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex justify-between"><span class="text-luxury-muted">Harga</span><span class="arabic-inline">السِّعْرُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Mahal</span><span class="arabic-inline">غَالٍ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Murah</span><span class="arabic-inline">رَخِيصٌ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Membeli</span><span class="arabic-inline">يَشْتَرِي</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Menjual</span><span class="arabic-inline">يَبِيعُ</span></li>
+                        </ul>
+                    </div>
+                    <div class="bg-luxury-black/30 p-4 rounded-lg">
+                        <h4 class="font-semibold text-luxury-gold mb-3">👥 Pelaku</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li class="flex justify-between"><span class="text-luxury-muted">Penjual</span><span class="arabic-inline">البَائِعُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Pembeli</span><span class="arabic-inline">المُشْتَرِي</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Pelanggan</span><span class="arabic-inline">العَمِيلُ</span></li>
+                            <li class="flex justify-between"><span class="text-luxury-muted">Pedagang</span><span class="arabic-inline">التَّاجِرُ</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section C: Hiwar -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-2xl text-luxury-gold mb-4">C. Hiwar (Dialog) di Pasar</h2>
+                <p class="text-luxury-muted mb-6">Perhatikan dialog berikut antara pembeli dan penjual di pasar tradisional:</p>
+                
+                <div class="bg-luxury-black/50 p-6 rounded-xl border border-luxury-gold/20">
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <span class="text-luxury-gold font-bold text-sm w-20">المشتري:</span>
+                            <p class="arabic-text flex-1">السَّلَامُ عَلَيْكُمْ، كَمْ سِعْرُ الكِيلُو مِنَ الأَرُزِّ؟</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="text-luxury-gold font-bold text-sm w-20">البائع:</span>
+                            <p class="arabic-text flex-1">وَعَلَيْكُمُ السَّلَامُ، الكِيلُو بِخَمْسَةِ عَشَرَ أَلْفَ رُوبِيَّةٍ.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="text-luxury-gold font-bold text-sm w-20">المشتري:</span>
+                            <p class="arabic-text flex-1">هٰذَا غَالٍ جِدًّا، هَلْ لَكَ أَنْ تُنْقِصَ السِّعْرَ؟</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="text-luxury-gold font-bold text-sm w-20">البائع:</span>
+                            <p class="arabic-text flex-1">حَسَنًا، أَعْطِيكَ بِأَرْبَعَةَ عَشَرَ أَلْفَ رُوبِيَّةٍ.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <span class="text-luxury-gold font-bold text-sm w-20">المشتري:</span>
+                            <p class="arabic-text flex-1">شُكْرًا، أُرِيدُ كِيلُوَيْنِ مِنَ الأَرُزِّ.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-5 bg-luxury-gold/5 border border-luxury-gold/20 rounded-xl">
+                    <h4 class="font-semibold text-luxury-gold mb-3">📖 Terjemah Dialog:</h4>
+                    <ul class="space-y-2 text-sm text-luxury-muted">
+                        <li><strong class="text-white">Pembeli:</strong> "Assalamu'alaikum, berapa harga sekilo beras?"</li>
+                        <li><strong class="text-white">Penjual:</strong> "Wa'alaikumussalam, sekilo lima belas ribu rupiah."</li>
+                        <li><strong class="text-white">Pembeli:</strong> "Ini mahal sekali, apakah Anda bisa mengurangi harganya?"</li>
+                        <li><strong class="text-white">Penjual:</strong> "Baiklah, saya beri Anda empat belas ribu rupiah."</li>
+                        <li><strong class="text-white">Pembeli:</strong> "Terima kasih, saya mau dua kilo beras."</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section D: Qawaid -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-2xl text-luxury-gold mb-4">D. Qawaid (Tata Bahasa): Angka & Bilangan</h2>
+                <p class="text-luxury-muted leading-relaxed mb-4">
+                    Dalam transaksi belanja, penguasaan angka (<span class="arabic-inline">الأَرْقَام</span>) dan bilangan (<span class="arabic-inline">الأَعْدَاد</span>) sangat krusial. Berikut angka 1-10 dalam bahasa Arab:
+                </p>
+                <div class="grid grid-cols-5 md:grid-cols-10 gap-2 mb-6">
+                    <div class="bg-luxury-black/30 p-3 rounded-lg text-center"><p class="arabic-inline text-lg">١</p><p class="text-xs text-luxury-muted">واحد</p></div>
+                    <div class="bg-luxury-black/30 p-3 rounded-lg text-center"><p class="arabic-inline text-lg">٢</p><p class="text-xs text-luxury-muted">اثنان</p></div>
+                    <div class="bg-luxury-black/30 p-3 rounded-lg text-center"><p class="arabic-inline text-lg">٣</p><p class="text-xs text-luxury-muted">ثلاثة</p></div>
+                    <div class="bg-luxury-black/30 p-3 rounded-lg text-center"><p class="arabic-inline text-lg">٤</p><p class="text-xs text-luxury-muted">أربعة</p></div>
+                    <div class="bg-luxury-black/30 p-3 rounded-lg text-center"><p class="arabic-inline text-lg">٥</p><p class="text-xs text-luxury-muted">خمسة</p></div>
+                    <div class="bg-luxury-black/30 p-3 rounded-lg text-center"><p class="arabic-inline text-lg">٦</p><p class="text-xs text-luxury-muted">ستة</p></div>
+                    <div class="bg-luxury-black/30 p-3 rounded-lg text-center"><p class="arabic-inline text-lg">٧</p><p class="text-xs text-luxury-muted">سبعة</p></div>
+                    <div class="bg-luxury-black/30 p-3 rounded-lg text-center"><p class="arabic-inline text-lg">٨</p><p class="text-xs text-luxury-muted">ثمانية</p></div>
+                    <div class="bg-luxury-black/30 p-3 rounded-lg text-center"><p class="arabic-inline text-lg">٩</p><p class="text-xs text-luxury-muted">تسعة</p></div>
+                    <div class="bg-luxury-black/30 p-3 rounded-lg text-center"><p class="arabic-inline text-lg">١٠</p><p class="text-xs text-luxury-muted">عشرة</p></div>
+                </div>
+                
+                <div class="bg-luxury-black/50 p-5 rounded-xl border-l-4 border-luxury-gold">
+                    <h4 class="font-semibold text-white mb-3">💡 Kaidah Penting Bilangan Arab:</h4>
+                    <ul class="space-y-2 text-sm text-luxury-muted">
+                        <li>• Angka 3-10: <strong class="text-luxury-gold">مخالف</strong> (berlawanan gender dengan benda yang dihitung). Contoh: <span class="arabic-inline">ثَلَاثَةُ كُتُبٍ</span> (3 buku — kitab itu muannats, tapi pakai tatsniyah)</li>
+                        <li>• Benda yang dihitung selalu <strong class="text-luxury-gold">مجرور بالإضافة</strong> dan <strong class="text-luxury-gold">نكرة</strong>.</li>
+                        <li>• Angka 11-99: benda yang dihitung selalu <strong class="text-luxury-gold">مفرد منصوب</strong> (nashab).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section E: Analisis Perbandingan -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-2xl text-luxury-gold mb-4">E. Analisis Perbandingan: Pasar Tradisional vs Modern</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b border-luxury-gold/30">
+                                <th class="p-3 text-luxury-gold font-semibold">Aspek</th>
+                                <th class="p-3 text-white font-semibold">Pasar Tradisional <span class="arabic-inline text-sm">السوق التقليدي</span></th>
+                                <th class="p-3 text-white font-semibold">Pasar Modern <span class="arabic-inline text-sm">السوق الحديث</span></th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-luxury-muted divide-y divide-luxury-gold/10">
+                            <tr>
+                                <td class="p-3 font-medium text-white">Tawar-menawar</td>
+                                <td class="p-3">Sangat umum (<span class="arabic-inline text-sm">المُساومة</span>)</td>
+                                <td class="p-3">Jarang dilakukan, harga pas</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium text-white">Interaksi sosial</td>
+                                <td class="p-3">Hangat, mengenal pedagang</td>
+                                <td class="p-3">Formal, minim interaksi</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium text-white">Pembayaran</td>
+                                <td class="p-3">Tunai (نقدا)</td>
+                                <td class="p-3">Tunai, kartu, QRIS</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium text-white">Konteks lokal Limo Jurai</td>
+                                <td class="p-3">Pasar Sungai Pua, hasil pertanian</td>
+                                <td class="p-3">Minimarket di pusat kecamatan</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium text-white">Kebersihan</td>
+                                <td class="p-3">Bervariasi</td>
+                                <td class="p-3">Terstandar</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Section F: Kontekstualisasi Lokal -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-2xl text-luxury-gold mb-4">F. Kontekstualisasi Lokal: Belanja di Limo Jurai</h2>
+                <p class="text-luxury-muted leading-relaxed mb-4">
+                    Sungai Pua, khususnya wilayah Limo Jurai, memiliki kearifan lokal dalam aktivitas belanja yang dapat diintegrasikan dengan pembelajaran bahasa Arab:
+                </p>
+                <ul class="space-y-3 text-luxury-muted text-sm">
+                    <li class="flex gap-3"><span class="text-luxury-gold font-bold">🌾</span> <div><strong class="text-white">Hasil Pertanian:</strong> Siswa belajar menyebut <span class="arabic-inline text-base">القهوة</span> (kopi), <span class="arabic-inline text-base">الكاكاو</span> (kakao), <span class="arabic-inline text-base">الأرز</span> (beras) — komoditas khas Agam.</div></li>
+                    <li class="flex gap-3"><span class="text-luxury-gold font-bold">🍲</span> <div><strong class="text-white">Kuliner Minang:</strong> Mengenal istilah <span class="arabic-inline text-base">السَّمْبَل</span> (sambal), <span class="arabic-inline text-base">الرَّنْدَانْغ</span> (rendang), <span class="arabic-inline text-base">الكِتَانْغ</span> (ketupat) dalam bahasa Arab.</div></li>
+                    <li class="flex gap-3"><span class="text-luxury-gold font-bold">🤝</span> <div><strong class="text-white">Nilai Silaturahmi:</strong> Aktivitas belanja di pasar tradisional Limo Jurai menjadi sarana menjaga hubungan sosial (<span class="arabic-inline text-sm">صلة الرحم</span>).</div></li>
+                </ul>
+            </section>
+
+            <!-- Section G: Poin Penting Ujian -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-2xl text-luxury-gold mb-4">G. Poin Penting untuk Uji Formatif</h2>
+                <div class="p-5 bg-luxury-gold/10 border border-luxury-gold/30 rounded-xl">
+                    <ul class="list-disc list-inside space-y-2 text-sm text-luxury-muted">
+                        <li>Hafal minimal <strong class="text-white">20 mufradat</strong> terkait belanja (tempat, barang, pelaku, transaksi).</li>
+                        <li>Mampu membaca dan menulis <strong class="text-white">angka Arab 1-100</strong> dengan benar.</li>
+                        <li>Pahami kaidah <strong class="text-white">الأعداد المخالفة</strong> (bilangan 3-10) dan <strong class="text-white">النكرة المنصوبة</strong> (bilangan 11-99).</li>
+                        <li>Mampu melakukan <strong class="text-white">hiwar sederhana</strong> tentang transaksi jual-beli.</li>
+                        <li>Pahami perbedaan budaya belanja di <strong class="text-white">Timur Tengah</strong> dan <strong class="text-white">Limo Jurai</strong>.</li>
+                        <li>Siapkan contoh dialog dengan <strong class="text-white">mata uang Rupiah</strong> (رُوبِيَّة).</li>
+                    </ul>
+                </div>
+
+                <div class="mt-6 p-5 bg-luxury-black/50 border border-luxury-gold/20 rounded-xl">
+                    <h3 class="font-serif text-lg text-luxury-gold mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        Referensi Pembelajaran
+                    </h3>
+                    <ul class="space-y-2 text-sm text-luxury-muted">
+                        <li>• <strong class="text-white">Al-‘Arabiyyah Baina Yadaik</strong> – Level 1, Jilid 1 (Abdullah bin Abdul Kadir dkk., IIPH)</li>
+                        <li>• <strong class="text-white">Buku Ajar Bahasa Arab MTs Kelas VII</strong> – Kemenag RI (KMA 183 Tahun 2019)</li>
+                        <li>• <strong class="text-white">Durus al-Lughah al-Arabiyyah</strong> – V. Abdur Rahim (Madinah University Press)</li>
+                        <li>• <strong class="text-white">Al-Muyassar fi Ta'lim al-Lughah al-Arabiyyah</strong> – Fathi Ali Yunes (Dar al-Fikr)</li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-12 pt-8 border-t border-luxury-gold/20">
+            <a href="index.html" class="btn-outline px-6 py-3 rounded-full text-sm font-medium flex items-center gap-2 w-full sm:w-auto justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                Kembali ke Beranda
+            </a>
+            
+            <div class="flex gap-4 w-full sm:w-auto">
+                <a href="uji-formatif-1.html" class="btn-outline px-6 py-3 rounded-full text-sm font-medium flex items-center gap-2 flex-1 sm:flex-none justify-center hover:bg-luxury-gold hover:text-luxury-black transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    Uji Formatif Pertemuan 1
+                </a>
+                <a href="2.html" class="btn-luxury px-6 py-3 rounded-full text-sm font-medium flex items-center gap-2 flex-1 sm:flex-none justify-center">
+                    Pertemuan Selanjutnya →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-luxury-gold/10 bg-luxury-black py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 text-sm">
+                <div>
+                    <h4 class="font-serif text-lg text-luxury-gold mb-2">Al-‘Arabiyyah Baina Yadaik 1B</h4>
+                    <p class="text-luxury-muted">Buku ajar bahasa Arab komunikatif untuk siswa MTs. Teori, praktik, dan aplikasi kontekstual.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-3">Navigasi</h4>
+                    <ul class="space-y-2 text-luxury-muted">
+                        <li><a href="index.html" class="hover:text-luxury-gold transition-colors">Beranda</a></li>
+                        <li><a href="index.html#tentang" class="hover:text-luxury-gold transition-colors">Tentang Buku</a></li>
+                        <li><a href="index.html#kurikulum" class="hover:text-luxury-gold transition-colors">Daftar Pertemuan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-3">Kontak Penulis</h4>
+                    <ul class="space-y-2 text-luxury-muted">
+                        <li><a href="mailto:rizkafauzia776@gmail.com" class="hover:text-luxury-gold transition-colors">rizkafauzia776@gmail.com</a></li>
+                        <li>MTsS Diniyah Limo Jurai</li>
+                        <li>Sungai Pua, Kab. Agam</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-luxury-gold/10 text-center text-luxury-muted text-xs">
+                &copy; 2026 Rizka Fauzia, S.Pd. Hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

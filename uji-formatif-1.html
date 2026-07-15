@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uji Formatif Pertemuan 1 - التسوق (Belanja) | Al-‘Arabiyyah Baina Yadaik 1B</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- html2pdf.js for PDF download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <!-- Custom Config for Luxury Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: {
+                            black: '#0a0a0a',
+                            dark: '#121212',
+                            card: '#1a1a1a',
+                            gold: '#d4af37',
+                            goldLight: '#f3e5ab',
+                            goldDark: '#aa8c2c',
+                            text: '#e5e5e5',
+                            muted: '#a3a3a3'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                        arabic: ['"Amiri"', 'serif'],
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa8c2c 100%)',
+                        'dark-gradient': 'radial-gradient(circle at top right, #1a1a1a 0%, #0a0a0a 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #0a0a0a; color: #e5e5e5; }
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 50%, #aa8c2c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-card {
+            background: rgba(26, 26, 26, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+        .btn-luxury {
+            background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+            color: #0a0a0a;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-luxury:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        .btn-outline {
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: #d4af37;
+            transition: all 0.3s ease;
+        }
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+        .radio-luxury:checked + div {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.1);
+        }
+        .radio-luxury:checked + div .radio-dot {
+            background: #d4af37;
+            border-color: #d4af37;
+        }
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            line-height: 2;
+            font-size: 1.35rem;
+            color: #f3e5ab;
+        }
+        .arabic-inline {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            font-size: 1.15rem;
+            color: #f3e5ab;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-dark-gradient min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-card border-b border-luxury-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <a href="index.html" class="font-serif text-xl font-bold text-gold-gradient hover:opacity-80 transition-opacity">
+                        ← Kembali ke Beranda
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm">
+                    <a href="index.html#kurikulum" class="text-luxury-muted hover:text-luxury-gold transition-colors">Daftar Pertemuan</a>
+                    <a href="1.html" class="text-luxury-muted hover:text-luxury-gold transition-colors">Materi Pertemuan 1</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content (ID for PDF Generation) -->
+    <main id="quizContent" class="flex-grow pt-24 pb-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full">
+        
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <span class="inline-block px-4 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-sm font-medium mb-4">
+                📋 Uji Formatif Pertemuan 1
+            </span>
+            <h1 class="font-serif text-3xl md:text-4xl font-bold text-white mb-4">
+                <span class="arabic-inline">التسوق</span> <br>
+                <span class="text-gold-gradient">Belanja dalam Kehidupan Sehari-hari</span>
+            </h1>
+            <div class="flex flex-wrap justify-center gap-4 text-sm text-luxury-muted">
+                <span class="flex items-center gap-2">📋 Bagian A: Pilihan Ganda (10 soal × 10 poin)</span>
+                <span class="flex items-center gap-2">✍️ Bagian B: Essay (5 soal × 20 poin)</span>
+                <span class="flex items-center gap-2">⏱️ Waktu: Tidak terbatas</span>
+                <span class="flex items-center gap-2 text-luxury-gold font-semibold">🏆 Total Skor: 200 poin</span>
+            </div>
+            <p class="text-xs text-luxury-muted mt-4 max-w-2xl mx-auto italic">
+                Materi: Pengertian التسوق, mufradat belanja, hiwar di pasar, qawaid (angka & bilangan), dan kontekstualisasi lokal Limo Jurai.
+            </p>
+        </div>
+
+        <form id="quizForm" class="space-y-8">
+            <!-- Data Siswa -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-xl text-luxury-gold mb-6 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    Data Siswa
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-luxury-gold mb-2">Nama Lengkap <span class="text-red-500">*</span></label>
+                        <input type="text" id="nama" required class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors" placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-luxury-gold mb-2">NIS <span class="text-red-500">*</span></label>
+                        <input type="text" id="nis" required class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors" placeholder="Masukkan Nomor Induk Siswa">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-luxury-gold mb-2">Kelas <span class="text-red-500">*</span></label>
+                        <select id="kelas" required class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors">
+                            <option value="">Pilih Kelas</option>
+                            <option value="VII-A">VII-A</option>
+                            <option value="VII-B">VII-B</option>
+                            <option value="VII-C">VII-C</option>
+                            <option value="VIII-A">VIII-A</option>
+                            <option value="VIII-B">VIII-B</option>
+                            <option value="IX-A">IX-A</option>
+                            <option value="IX-B">IX-B</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-luxury-gold mb-2">📅 Tanggal Ujian</label>
+                        <input type="date" id="tanggal" class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bagian A: Pilihan Ganda -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-xl text-luxury-gold mb-2 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Bagian A – Pilihan Ganda
+                </h2>
+                <p class="text-sm text-luxury-muted mb-6">⚠️ Lengkapi semua 10 soal pilihan ganda! Setiap soal bernilai 10 poin.</p>
+                
+                <div class="space-y-6" id="mcqContainer">
+                    <!-- Soal 1 -->
+                    <div class="p-4 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-medium text-white mb-3">1. Secara etimologis, kata <span class="arabic-inline">التسوق</span> berasal dari akar kata <span class="arabic-inline">س و ق</span> yang berarti...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="radio" name="q1" value="a" class="hidden radio-luxury">
+                                <div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div>
+                                <span class="text-luxury-muted group-hover:text-white transition-colors">a) Membaca dan menulis</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="radio" name="q1" value="b" class="hidden radio-luxury">
+                                <div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div>
+                                <span class="text-luxury-muted group-hover:text-white transition-colors">b) Menggerakkan atau mengantar</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="radio" name="q1" value="c" class="hidden radio-luxury">
+                                <div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div>
+                                <span class="text-luxury-muted group-hover:text-white transition-colors">c) Memasak dan menyajikan</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="radio" name="q1" value="d" class="hidden radio-luxury">
+                                <div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div>
+                                <span class="text-luxury-muted group-hover:text-white transition-colors">d) Belajar dan mengajar</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 2 -->
+                    <div class="p-4 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-medium text-white mb-3">2. Kata <span class="arabic-inline">السُّوقُ</span> dalam bahasa Indonesia berarti...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q2" value="a" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) Sekolah</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q2" value="b" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) Masjid</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q2" value="c" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) Pasar</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q2" value="d" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) Rumah</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 3 -->
+                    <div class="p-4 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-medium text-white mb-3">3. Bahasa Arab dari "beras" adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q3" value="a" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) <span class="arabic-inline">السُّكَّرُ</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q3" value="b" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) <span class="arabic-inline">الأَرُزُّ</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q3" value="c" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) <span class="arabic-inline">الزَّيْتُ</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q3" value="d" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) <span class="arabic-inline">الخُضَارُ</span></span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 4 -->
+                    <div class="p-4 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-medium text-white mb-3">4. Kata <span class="arabic-inline">غَالٍ</span> dalam konteks transaksi berarti...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q4" value="a" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) Murah</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q4" value="b" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) Mahal</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q4" value="c" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) Bagus</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q4" value="d" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) Baru</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 5 -->
+                    <div class="p-4 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-medium text-white mb-3">5. Kata kerja "membeli" dalam bahasa Arab adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q5" value="a" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) <span class="arabic-inline">يَبِيعُ</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q5" value="b" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) <span class="arabic-inline">يَذْهَبُ</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q5" value="c" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) <span class="arabic-inline">يَشْتَرِي</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q5" value="d" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) <span class="arabic-inline">يَأْكُلُ</span></span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 6 -->
+                    <div class="p-4 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-medium text-white mb-3">6. Angka "3" dalam bahasa Arab adalah...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q6" value="a" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) <span class="arabic-inline">وَاحِدٌ</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q6" value="b" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) <span class="arabic-inline">اِثْنَانِ</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q6" value="c" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) <span class="arabic-inline">ثَلَاثَةٌ</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q6" value="d" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) <span class="arabic-inline">أَرْبَعَةٌ</span></span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 7 -->
+                    <div class="p-4 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-medium text-white mb-3">7. Kaidah bilangan Arab untuk angka 3-10 adalah <span class="arabic-inline">مخالف</span>, artinya...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q7" value="a" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) Sejenis dengan benda yang dihitung</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q7" value="b" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) Berlawanan gender dengan benda yang dihitung</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q7" value="c" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) Selalu mufrad (tunggal)</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q7" value="d" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) Selalu jamak (banyak)</span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 8 -->
+                    <div class="p-4 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-medium text-white mb-3">8. Mata uang Indonesia dalam bahasa Arab disebut...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q8" value="a" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) <span class="arabic-inline">دِينَار</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q8" value="b" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) <span class="arabic-inline">دِرْهَم</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q8" value="c" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) <span class="arabic-inline">رُوبِيَّة</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q8" value="d" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) <span class="arabic-inline">دُولَار</span></span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 9 -->
+                    <div class="p-4 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-medium text-white mb-3">9. Orang yang menjual barang di pasar disebut...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q9" value="a" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) <span class="arabic-inline">المُشْتَرِي</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q9" value="b" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) <span class="arabic-inline">البَائِعُ</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q9" value="c" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) <span class="arabic-inline">العَمِيلُ</span></span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q9" value="d" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) <span class="arabic-inline">المُدِيرُ</span></span></label>
+                        </div>
+                    </div>
+
+                    <!-- Soal 10 -->
+                    <div class="p-4 bg-luxury-black/30 rounded-xl border border-luxury-gold/10">
+                        <p class="font-medium text-white mb-3">10. Ayat Al-Qur'an yang menyebutkan bahwa para nabi "berjalan di pasar-pasar" terdapat dalam surat...</p>
+                        <div class="space-y-2">
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q10" value="a" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">a) QS. Al-Baqarah: 20</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q10" value="b" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">b) QS. Al-Furqan: 20</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q10" value="c" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">c) QS. Ali Imran: 10</span></label>
+                            <label class="flex items-center gap-3 cursor-pointer group"><input type="radio" name="q10" value="d" class="hidden radio-luxury"><div class="w-5 h-5 rounded-full border-2 border-luxury-muted group-hover:border-luxury-gold flex items-center justify-center transition-colors radio-dot"><div class="w-2.5 h-2.5 rounded-full bg-transparent"></div></div><span class="text-luxury-muted group-hover:text-white transition-colors">d) QS. An-Nisa: 5</span></label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bagian B: Essay -->
+            <section class="glass-card p-6 md:p-8 rounded-2xl">
+                <h2 class="font-serif text-xl text-luxury-gold mb-2 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    Bagian B – Essay
+                </h2>
+                <p class="text-sm text-luxury-muted mb-6">⚠️ Isi Nama Lengkap dan NIS terlebih dahulu! Setiap soal essay bernilai 20 poin.</p>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-white font-medium mb-2">Soal Essay 1: Sebutkan minimal 10 mufradat (kosakata) yang berkaitan dengan aktivitas belanja (<span class="arabic-inline">التسوق</span>), lengkap dengan arti bahasa Indonesianya!</label>
+                        <textarea class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors h-32" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-white font-medium mb-2">Soal Essay 2: Terjemahkan dialog berikut ke dalam bahasa Indonesia, dan jelaskan situasi yang terjadi!<br><span class="arabic-text text-base mt-2 block">المشتري: السَّلَامُ عَلَيْكُمْ، كَمْ سِعْرُ الكِيلُو مِنَ الأَرُزِّ؟<br>البائع: وَعَلَيْكُمُ السَّلَامُ، الكِيلُو بِخَمْسَةِ عَشَرَ أَلْفَ رُوبِيَّةٍ.</span></label>
+                        <textarea class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors h-32" placeholder="Tuliskan terjemah dan penjelasan situasi..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-white font-medium mb-2">Soal Essay 3: Jelaskan kaidah bilangan Arab (<span class="arabic-inline">الأَعْدَاد</span>) untuk angka 3-10 dan angka 11-99, beserta contoh masing-masing!</label>
+                        <textarea class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors h-32" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-white font-medium mb-2">Soal Essay 4: Buatlah tabel perbandingan antara pasar tradisional (<span class="arabic-inline">السوق التقليدي</span>) dan pasar modern (<span class="arabic-inline">السوق الحديث</span>) dalam minimal 4 aspek!</label>
+                        <textarea class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors h-32" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-white font-medium mb-2">Soal Essay 5: Jelaskan bagaimana aktivitas belanja di Limo Jurai, Sungai Pua dapat diintegrasikan dengan pembelajaran bahasa Arab! Berikan contoh konkret minimal 3 komoditas lokal!</label>
+                        <textarea class="w-full bg-luxury-black/50 border border-luxury-gold/30 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-luxury-gold transition-colors h-32" placeholder="Tuliskan jawaban Anda di sini..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Submit Button -->
+            <div class="flex justify-center pt-4">
+                <button type="submit" class="btn-luxury px-10 py-4 rounded-full text-lg font-bold flex items-center gap-3 shadow-lg shadow-luxury-gold/20">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    KIRIM JAWABAN & LIHAT HASIL
+                </button>
+            </div>
+        </form>
+
+        <!-- Hasil Uji Formatif (Hidden by default) -->
+        <section id="resultSection" class="hidden mt-12 glass-card p-8 rounded-2xl border-2 border-luxury-gold/40 bg-luxury-gold/5">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-luxury-gold text-luxury-black mb-4">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                </div>
+                <h2 class="font-serif text-3xl font-bold text-white mb-2">Terima kasih telah menyelesaikan uji formatif ini!</h2>
+                <p class="text-luxury-muted">Berikut adalah ringkasan hasil penilaian Anda.</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-luxury-black/50 p-4 rounded-xl text-center border border-luxury-gold/20">
+                    <p class="text-sm text-luxury-muted mb-1">Skor Pilihan Ganda</p>
+                    <p class="text-2xl font-bold text-luxury-gold" id="scoreMCQ">0/100</p>
+                </div>
+                <div class="bg-luxury-black/50 p-4 rounded-xl text-center border border-luxury-gold/20">
+                    <p class="text-sm text-luxury-muted mb-1">Skor Essay</p>
+                    <p class="text-2xl font-bold text-luxury-gold" id="scoreEssay">Menunggu Penilaian</p>
+                </div>
+                <div class="bg-luxury-black/50 p-4 rounded-xl text-center border border-luxury-gold/20">
+                    <p class="text-sm text-luxury-muted mb-1">Skor Total</p>
+                    <p class="text-2xl font-bold text-white" id="scoreTotal">0/200</p>
+                </div>
+                <div class="bg-luxury-black/50 p-4 rounded-xl text-center border border-luxury-gold/20">
+                    <p class="text-sm text-luxury-muted mb-1">Nilai Akhir (PG)</p>
+                    <p class="text-2xl font-bold text-luxury-goldLight" id="finalGrade">0</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="downloadPDF()" class="btn-outline px-6 py-3 rounded-full text-sm font-medium flex items-center justify-center gap-2 hover:bg-luxury-gold hover:text-luxury-black transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    📥 UNDUH PDF LENGKAP
+                </button>
+                <button onclick="downloadScoreOnly()" class="btn-outline px-6 py-3 rounded-full text-sm font-medium flex items-center justify-center gap-2 hover:bg-luxury-gold hover:text-luxury-black transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    📊 UNDUH SKOR SAJA
+                </button>
+                <a href="mailto:rizkafauzia776@gmail.com?subject=Hasil%20Uji%20Formatif%20التسوق%20-%20Pertemuan%201&body=Berikut%20adalah%20hasil%20uji%20formatif%20saya." class="btn-outline px-6 py-3 rounded-full text-sm font-medium flex items-center justify-center gap-2 hover:bg-luxury-gold hover:text-luxury-black transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    ✉️ Kirim Email Guru
+                </a>
+                <button onclick="location.reload()" class="btn-luxury px-6 py-3 rounded-full text-sm font-medium flex items-center justify-center gap-2">
+                    🔄 MULAI ULANG
+                </button>
+            </div>
+        </section>
+
+        <!-- Navigation Buttons -->
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-12 pt-8 border-t border-luxury-gold/20">
+            <a href="index.html" class="btn-outline px-6 py-3 rounded-full text-sm font-medium flex items-center gap-2 w-full sm:w-auto justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                🏠 Kembali ke Beranda
+            </a>
+            <div class="flex gap-4 w-full sm:w-auto">
+                <a href="1.html" class="btn-outline px-6 py-3 rounded-full text-sm font-medium flex items-center gap-2 flex-1 sm:flex-none justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    📖 Kembali ke Materi Pertemuan 1
+                </a>
+                <a href="2.html" class="btn-luxury px-6 py-3 rounded-full text-sm font-medium flex items-center gap-2 flex-1 sm:flex-none justify-center">
+                    Lanjut ke Pertemuan 2 →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-luxury-gold/10 bg-luxury-black py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 text-sm">
+                <div>
+                    <h4 class="font-serif text-lg text-luxury-gold mb-2">Al-‘Arabiyyah Baina Yadaik 1B</h4>
+                    <p class="text-luxury-muted">Buku ajar bahasa Arab komunikatif untuk siswa MTs. Teori, praktik, dan aplikasi kontekstual.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-3">Navigasi</h4>
+                    <ul class="space-y-2 text-luxury-muted">
+                        <li><a href="index.html" class="hover:text-luxury-gold transition-colors">Beranda</a></li>
+                        <li><a href="index.html#tentang" class="hover:text-luxury-gold transition-colors">Tentang Buku</a></li>
+                        <li><a href="index.html#kurikulum" class="hover:text-luxury-gold transition-colors">Daftar Pertemuan</a></li>
+                        <li><a href="index.html#penulis" class="hover:text-luxury-gold transition-colors">Penulis</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-3">Kontak Penulis</h4>
+                    <ul class="space-y-2 text-luxury-muted">
+                        <li><a href="mailto:rizkafauzia776@gmail.com" class="hover:text-luxury-gold transition-colors">rizkafauzia776@gmail.com</a></li>
+                        <li>MTsS Diniyah Limo Jurai</li>
+                        <li>Sungai Pua, Kab. Agam</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-luxury-gold/10 text-center text-luxury-muted text-xs">
+                &copy; 2026 Rizka Fauzia, S.Pd. Hak cipta dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Perfect Quiz Functionality -->
+    <script>
+        document.getElementById('quizForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nama = document.getElementById('nama').value.trim();
+            const nis = document.getElementById('nis').value.trim();
+            
+            if(!nama || !nis) {
+                alert('⚠️ Isi Nama Lengkap dan NIS terlebih dahulu!');
+                return;
+            }
+
+            // Kunci Jawaban Pilihan Ganda
+            const answers = {
+                q1: 'b', q2: 'c', q3: 'b', q4: 'b', q5: 'c',
+                q6: 'c', q7: 'b', q8: 'c', q9: 'b', q10: 'b'
+            };
+
+            let scoreMCQ = 0;
+            let answeredCount = 0;
+
+            for(let i=1; i<=10; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if(selected) {
+                    answeredCount++;
+                    if(selected.value === answers[`q${i}`]) {
+                        scoreMCQ += 10;
+                    }
+                }
+            }
+
+            if(answeredCount < 10) {
+                const confirmSubmit = confirm(`Anda baru menjawab ${answeredCount} dari 10 soal pilihan ganda. Yakin ingin mengumpulkan?`);
+                if(!confirmSubmit) return;
+            }
+
+            // Tampilkan Hasil
+            document.getElementById('resultSection').classList.remove('hidden');
+            document.getElementById('scoreMCQ').innerText = scoreMCQ + '/100';
+            document.getElementById('scoreTotal').innerText = scoreMCQ + '/200';
+            document.getElementById('finalGrade').innerText = scoreMCQ;
+            
+            // Scroll ke hasil dengan animasi halus
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Disable form inputs after submission
+            const inputs = document.querySelectorAll('#quizForm input, #quizForm textarea, #quizForm select');
+            inputs.forEach(input => input.disabled = true);
+            document.querySelector('button[type="submit"]').classList.add('hidden');
+        });
+
+        // Fungsi Unduh PDF Lengkap
+        function downloadPDF() {
+            const element = document.getElementById('quizContent');
+            const nama = document.getElementById('nama').value || 'Siswa';
+            const nis = document.getElementById('nis').value || '0000';
+            
+            const opt = {
+                margin: 0.5,
+                filename: `Uji_Formatif_Pertemuan1_${nama}_${nis}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            
+            const btn = event.target.closest('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '⏳ Memproses PDF...';
+            btn.disabled = true;
+
+            html2pdf().set(opt).from(element).save().then(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        }
+
+        // Fungsi Unduh Skor Saja
+        function downloadScoreOnly() {
+            const nama = document.getElementById('nama').value || 'Siswa';
+            const nis = document.getElementById('nis').value || '0000';
+            const kelas = document.getElementById('kelas').value || '-';
+            const tanggal = document.getElementById('tanggal').value || new Date().toISOString().split('T')[0];
+            const scoreMCQ = document.getElementById('scoreMCQ').innerText;
+            const scoreTotal = document.getElementById('scoreTotal').innerText;
+            const finalGrade = document.getElementById('finalGrade').innerText;
+            
+            const scoreContent = `
+                <div style="font-family: Arial, sans-serif; padding: 40px; max-width: 600px; margin: auto; background: #0a0a0a; color: #e5e5e5;">
+                    <div style="text-align: center; border-bottom: 2px solid #d4af37; padding-bottom: 20px; margin-bottom: 20px;">
+                        <h1 style="color: #d4af37; margin: 0;">Al-'Arabiyyah Baina Yadaik 1B</h1>
+                        <h2 style="color: #f3e5ab; margin: 5px 0;">Hasil Uji Formatif - التسوق (Belanja)</h2>
+                        <p style="color: #a3a3a3; margin: 0;">Pertemuan 1</p>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <p><strong style="color: #d4af37;">Nama:</strong> ${nama}</p>
+                        <p><strong style="color: #d4af37;">NIS:</strong> ${nis}</p>
+                        <p><strong style="color: #d4af37;">Kelas:</strong> ${kelas}</p>
+                        <p><strong style="color: #d4af37;">Tanggal:</strong> ${tanggal}</p>
+                    </div>
+                    <div style="background: #1a1a1a; padding: 20px; border-radius: 10px; border: 1px solid #d4af37;">
+                        <h3 style="color: #d4af37; margin-top: 0;">Ringkasan Nilai</h3>
+                        <p>Skor Pilihan Ganda: <strong style="color: #f3e5ab;">${scoreMCQ}</strong></p>
+                        <p>Skor Essay: <strong style="color: #f3e5ab;">Menunggu Penilaian Guru</strong></p>
+                        <p>Skor Total: <strong style="color: #f3e5ab;">${scoreTotal}</strong></p>
+                        <p>Nilai Akhir (PG): <strong style="color: #f3e5ab; font-size: 1.5em;">${finalGrade}</strong></p>
+                    </div>
+                    <div style="text-align: center; margin-top: 30px; color: #a3a3a3; font-size: 0.9em;">
+                        <p>MTsS Diniyah Limo Jurai, Sungai Pua</p>
+                        <p>Guru: Rizka Fauzia, S.Pd</p>
+                    </div>
+                </div>
+            `;
+            
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = scoreContent;
+            document.body.appendChild(tempDiv);
+            
+            const opt = {
+                margin: 0.5,
+                filename: `Skor_Pertemuan1_${nama}_${nis}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+            };
+            
+            html2pdf().set(opt).from(tempDiv).save().then(() => {
+                document.body.removeChild(tempDiv);
+            });
+        }
+    </script>
+</body>
+</html>
